@@ -329,8 +329,7 @@ onBeforeUnmount(() => {
             :key="`${p.kind}:${p.problem.path}:${i}`"
             :class="p.kind === 'error' ? 'text-red-700 dark:text-red-400' : 'text-amber-700 dark:text-amber-400'"
           >
-            <code class="font-mono">{{ p.problem.path || "(score)" }}</code
-            >: {{ p.problem.message }}
+            <code class="font-mono">{{ p.problem.path || "(score)" }}</code>: {{ p.problem.message }}
             <span v-if="p.problem.hint" class="text-slate-600 dark:text-slate-400">{{ p.problem.hint }}</span>
           </li>
         </ul>

@@ -62,6 +62,15 @@ const GM: Record<InstrumentName, GmSound> = {
   coin: { marker: true },
   page: { marker: true },
   droplet: { marker: true },
+  explosion: { marker: true },
+  jump: { marker: true },
+  powerup: { marker: true },
+  alarm: { marker: true },
+  ocean: { marker: true },
+  wind: { marker: true },
+  rain: { marker: true },
+  foghorn: { marker: true },
+  thunder: { marker: true },
 };
 
 interface Resolved {

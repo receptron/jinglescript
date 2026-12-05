@@ -137,6 +137,15 @@ is the start of the sound, so an animation frame on it lines up.
 | coin | — | generated: a coin dropped on a table, a clink and a short rattle |
 | page | — | generated: one page turned slowly; softer and longer than book's "flip" |
 | droplet | — | generated: one water drop into still water, a "plop" |
+| explosion | small, large | game blast with shockwave and rumbling tail (~1.3 s / ~2.6 s) |
+| jump | arcade, soft | rising pitch sweep for leaps and springs; optional \`pitch\` (default C4), \`len\` (default 0.22 s) |
+| powerup | chime, arcade | rising four-step arpeggio for pickups and level-ups; optional \`pitch\` (default C5), \`len\` (default 0.55 s) |
+| alarm | siren, beep, klaxon | warning / emergency alert; \`len\` (default 1.0 s) |
+| ocean | gentle, surf | rolling ocean waves ambience for harbours and sound novels; \`len\` (default 4.0 s) |
+| wind | breeze, gale, howl | drifting air, storm gale, or eerie howling wind; \`len\` (default 3.0 s) |
+| rain | light, heavy | steady rainfall hiss with seeded raindrop patter; \`len\` (default 3.0 s) |
+| foghorn | deep, distant | ship / lighthouse horn (汽笛); optional \`pitch\` (default D2), \`len\` (default 2.8 s) |
+| thunder | rumble, crack | distant rolling thunder or close lightning strike; \`len\` (default 3.2 s) |
 
 - \`end\` (instead of \`at\`) places an effect with a length by when it **finishes** — a riser or
   whoosh that stops exactly on the cut. \`len\` is beats, or \`{ "seconds": n }\` when the request

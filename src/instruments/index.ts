@@ -11,18 +11,27 @@ import { trumpet } from "./trumpet.ts";
 import { ukulele } from "./ukulele.ts";
 import { vibraphone } from "./vibraphone.ts";
 import { xylophone } from "./xylophone.ts";
+import { alarm } from "../sounds/alarm.ts";
 import { clock } from "../sounds/clock.ts";
+import { explosion } from "../sounds/explosion.ts";
+import { foghorn } from "../sounds/foghorn.ts";
 import { footsteps } from "../sounds/footsteps.ts";
 import { heels } from "../sounds/heels.ts";
 import { impact } from "../sounds/impact.ts";
+import { jump } from "../sounds/jump.ts";
 import { knock } from "../sounds/knock.ts";
 import { laser } from "../sounds/laser.ts";
+import { ocean } from "../sounds/ocean.ts";
 import { pistol } from "../sounds/pistol.ts";
 import { pop } from "../sounds/pop.ts";
+import { powerup } from "../sounds/powerup.ts";
+import { rain } from "../sounds/rain.ts";
 import { applause, book, cards, cloth, coin, dice, ding, door, droplet, glass, metal, page, punch, shutter } from "../sounds/recorded.ts";
 import { riser } from "../sounds/riser.ts";
 import { tapdance } from "../sounds/tapdance.ts";
+import { thunder } from "../sounds/thunder.ts";
 import { whoosh } from "../sounds/whoosh.ts";
+import { wind } from "../sounds/wind.ts";
 import type { Instrument, InstrumentDescriptor } from "./types.ts";
 
 export const INSTRUMENT_NAMES = [
@@ -62,6 +71,15 @@ export const INSTRUMENT_NAMES = [
   "coin",
   "page",
   "droplet",
+  "explosion",
+  "jump",
+  "powerup",
+  "alarm",
+  "ocean",
+  "wind",
+  "rain",
+  "foghorn",
+  "thunder",
 ] as const;
 export type InstrumentName = (typeof INSTRUMENT_NAMES)[number];
 
@@ -102,6 +120,15 @@ export const INSTRUMENTS: Record<InstrumentName, Instrument> = {
   coin,
   page,
   droplet,
+  explosion,
+  jump,
+  powerup,
+  alarm,
+  ocean,
+  wind,
+  rain,
+  foghorn,
+  thunder,
 };
 
 /** Built-ins that were removed, each with the one to use instead, so an old score's error says what to write. */

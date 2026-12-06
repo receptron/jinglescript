@@ -367,6 +367,28 @@ is the start of the sound, so an animation frame on it lines up.
 | rain | light, heavy | steady rainfall hiss with seeded raindrop patter; `len` (default 3.0 s) |
 | foghorn | deep, distant | ship / lighthouse horn (汽笛); optional `pitch` (default D2), `len` (default 2.8 s) |
 | thunder | rumble, crack | distant rolling thunder or close lightning strike; `len` (default 3.2 s) |
+| stream | brook, waterfall | steady river flow (川の流れ) or rushing waterfall; `len` (default 4.0 s) |
+| crickets | — | evening cricket chorus; `len` (default 4.0 s) |
+| frogs | pond, bullfrog | pond frogs croaking or deep bullfrog call; `len` (default 3.5 s) |
+| birds | crow, kite, sparrow | urban morning crow, coastal/rural black kite whistle, or morning sparrows; `len` (default 2.5 s) |
+| crowd | street, cafe | city street bustle or coffee-shop chatter with cup clinks; `len` (default 4.0 s) |
+| fire | hearth, campfire | cosy fireplace or livelier crackling campfire; `len` (default 4.0 s) |
+| chime | windbell, crossing, school | glass windbell (furin), railway crossing bell, or Westminster school chime; `len` (default 3.0 s) |
+| engine | idle, rev, drive | vehicle motor rumble, throttle rev, or acceleration; optional `pitch` (default A1), `len` (default 2.5 s) |
+| screech | tires, skid, gravel | sharp tarmac tire squeal, rubber drift, or gravel slip; `len` (default 1.2 s) |
+| crash | metal, wood, bump | car/metal smash, splintering wood crate, or blunt wall bump |
+| heartbeat | calm, tense | rhythmic "lub-dub" heartbeat (~65 BPM or ~115 BPM); `len` (default 2.5 s) |
+| magic | cast, heal, warp | sparkling spell shimmer, warm heal chord, or teleport sweep; optional `pitch` (default C5), `len` (default 1.0 s) |
+| sword | slash, clash, draw | blade air-cut, sword-on-sword metallic ring, or steel unsheathing |
+| ui | select, confirm, cancel, error | menu cursor tick, positive two-tone chime, soft back-step, or low double-buzz |
+| phone | ring, vibrate, dial | twin-bell landline ring, smartphone desk buzz, or DTMF touch-tone beeps; `len` (default 2.2 s) |
+| train | pass, horn | rhythmic rail clack-and-rumble or dual-tone commuter air horn; `len` (default 3.0 s) |
+| water | splash, bubbles | heavy water plunge with spray or rising underwater bubbles; `len` (default 2.0 s) |
+| siren | ambulance, police | Japanese two-tone pi-po siren or two-tone Hi-Lo police siren; `len` (default 2.6 s) |
+| typing | keyboard, typewriter | rapid mechanical keyboard or vintage typewriter with carriage-return bell; `len` (default 2.0 s) |
+| gong | temple, boxing | deep Japanese bonsho temple bell or rapid brass boxing ring gong; `len` (default 3.2 s) |
+| horror | eerie, stinger | ghostly drifting dissonant pad or sudden discordant shock hit; `len` (default 2.5 s) |
+| glitch | static, data | radio/TV static bursts or bitcrushed stepped digital chirps; `len` (default 1.5 s) |
 
 - `end` (instead of `at`) places an effect with a length by when it **finishes** — a riser or
   whoosh that stops exactly on the cut. `len` is beats, or `{ "seconds": n }` when the request

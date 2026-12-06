@@ -12,24 +12,46 @@ import { ukulele } from "./ukulele.ts";
 import { vibraphone } from "./vibraphone.ts";
 import { xylophone } from "./xylophone.ts";
 import { alarm } from "../sounds/alarm.ts";
+import { birds } from "../sounds/birds.ts";
+import { chime } from "../sounds/chime.ts";
 import { clock } from "../sounds/clock.ts";
+import { crash } from "../sounds/crash.ts";
+import { crickets } from "../sounds/crickets.ts";
+import { crowd } from "../sounds/crowd.ts";
+import { engine } from "../sounds/engine.ts";
 import { explosion } from "../sounds/explosion.ts";
+import { fire } from "../sounds/fire.ts";
 import { foghorn } from "../sounds/foghorn.ts";
 import { footsteps } from "../sounds/footsteps.ts";
+import { frogs } from "../sounds/frogs.ts";
+import { glitch } from "../sounds/glitch.ts";
+import { gong } from "../sounds/gong.ts";
+import { heartbeat } from "../sounds/heartbeat.ts";
 import { heels } from "../sounds/heels.ts";
+import { horror } from "../sounds/horror.ts";
 import { impact } from "../sounds/impact.ts";
 import { jump } from "../sounds/jump.ts";
 import { knock } from "../sounds/knock.ts";
 import { laser } from "../sounds/laser.ts";
+import { magic } from "../sounds/magic.ts";
 import { ocean } from "../sounds/ocean.ts";
+import { phone } from "../sounds/phone.ts";
 import { pistol } from "../sounds/pistol.ts";
 import { pop } from "../sounds/pop.ts";
 import { powerup } from "../sounds/powerup.ts";
 import { rain } from "../sounds/rain.ts";
 import { applause, book, cards, cloth, coin, dice, ding, door, droplet, glass, metal, page, punch, shutter } from "../sounds/recorded.ts";
 import { riser } from "../sounds/riser.ts";
+import { screech } from "../sounds/screech.ts";
+import { siren } from "../sounds/siren.ts";
+import { stream } from "../sounds/stream.ts";
+import { sword } from "../sounds/sword.ts";
 import { tapdance } from "../sounds/tapdance.ts";
 import { thunder } from "../sounds/thunder.ts";
+import { train } from "../sounds/train.ts";
+import { typing } from "../sounds/typing.ts";
+import { ui } from "../sounds/ui.ts";
+import { water } from "../sounds/water.ts";
 import { whoosh } from "../sounds/whoosh.ts";
 import { wind } from "../sounds/wind.ts";
 import type { Instrument, InstrumentDescriptor } from "./types.ts";
@@ -80,6 +102,28 @@ export const INSTRUMENT_NAMES = [
   "rain",
   "foghorn",
   "thunder",
+  "stream",
+  "crickets",
+  "frogs",
+  "birds",
+  "crowd",
+  "fire",
+  "chime",
+  "engine",
+  "screech",
+  "crash",
+  "heartbeat",
+  "magic",
+  "sword",
+  "ui",
+  "phone",
+  "train",
+  "water",
+  "siren",
+  "typing",
+  "gong",
+  "horror",
+  "glitch",
 ] as const;
 export type InstrumentName = (typeof INSTRUMENT_NAMES)[number];
 
@@ -129,6 +173,28 @@ export const INSTRUMENTS: Record<InstrumentName, Instrument> = {
   rain,
   foghorn,
   thunder,
+  stream,
+  crickets,
+  frogs,
+  birds,
+  crowd,
+  fire,
+  chime,
+  engine,
+  screech,
+  crash,
+  heartbeat,
+  magic,
+  sword,
+  ui,
+  phone,
+  train,
+  water,
+  siren,
+  typing,
+  gong,
+  horror,
+  glitch,
 };
 
 /** Built-ins that were removed, each with the one to use instead, so an old score's error says what to write. */

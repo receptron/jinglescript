@@ -190,7 +190,7 @@ export const TrackSchema = z
       .array(PedalSchema)
       .optional()
       .describe(
-        "Sustain pedal, for instruments with dampers (grandpiano): stretches in time order that do not overlap. While it is down, notes whose `len` has ended ring on; when it lifts, they stop. Change pedal where the harmony changes, as the printed Ped. marks show. Notes without `len` ring out regardless. Two tracks of one piano (right and left hand) each need it.",
+        "Sustain pedal, for instruments with dampers (grandpiano, electricpiano): stretches in time order that do not overlap. While it is down, notes whose `len` has ended ring on; when it lifts, they stop. Change pedal where the harmony changes, as the printed Ped. marks show. Notes without `len` ring out regardless. Two tracks of one piano (right and left hand) each need it.",
       ),
   })
   .describe("One instrument's part. Use several tracks for several instruments, or for melody and bass on the same instrument.");

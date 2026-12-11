@@ -1,0 +1,147 @@
+{
+  "$schema": "../schema/jinglescript-1.json",
+  "format": "jinglescript/1",
+  "title": "Electric piano: ii–V–I with a logo hit",
+  "tempo": 80,
+  "length": {
+    "seconds": 9
+  },
+  "seed": 1,
+  "master": {
+    "reverb": "room",
+    "loudness": -14,
+    "fadeOut": 0.8
+  },
+  "cues": {
+    "logo": {
+      "beats": 4
+    }
+  },
+  "instruments": {
+    "trem": {
+      "base": "electricpiano",
+      "variant": "tremolo"
+    },
+    "deep": {
+      "base": "electricpiano",
+      "variant": "mellow"
+    }
+  },
+  "tracks": [
+    {
+      "instrument": "electricpiano",
+      "name": "chords",
+      "pedal": [
+        {
+          "at": "logo",
+          "until": "logo+6"
+        }
+      ],
+      "notes": [
+        {
+          "at": 0,
+          "pitch": ["F3", "A3", "C4", "E4"],
+          "len": 0.5,
+          "vel": 0.55
+        },
+        {
+          "at": 1.5,
+          "pitch": ["F3", "A3", "C4", "E4"],
+          "len": 0.25,
+          "vel": 0.7
+        },
+        {
+          "at": 2,
+          "pitch": ["F3", "A3", "B3", "E4"],
+          "len": 0.5,
+          "vel": 0.55
+        },
+        {
+          "at": 3.5,
+          "pitch": ["F3", "A3", "B3", "E4"],
+          "len": 0.25,
+          "vel": 0.75
+        },
+        {
+          "at": "logo",
+          "pitch": ["E3", "G3", "B3", "D4"],
+          "len": 4,
+          "vel": 0.95
+        }
+      ]
+    },
+    {
+      "instrument": "trem",
+      "name": "melody",
+      "gain": -2,
+      "notes": [
+        {
+          "at": 0.5,
+          "pitch": "A4",
+          "vel": 0.6,
+          "pan": 0.6
+        },
+        {
+          "at": 1,
+          "pitch": "C5",
+          "vel": 0.65,
+          "pan": 0.6
+        },
+        {
+          "at": 2.5,
+          "pitch": "D5",
+          "vel": 0.7,
+          "pan": 0.6
+        },
+        {
+          "at": 3,
+          "pitch": "B4",
+          "vel": 0.65,
+          "pan": 0.6
+        },
+        {
+          "at": "logo",
+          "pitch": "G5",
+          "vel": 0.85,
+          "pan": 0.6
+        },
+        {
+          "at": "logo+1.5",
+          "pitch": "E5",
+          "vel": 0.45,
+          "pan": 0.6
+        },
+        {
+          "at": "logo+2",
+          "pitch": "G5",
+          "vel": 0.4,
+          "pan": 0.6
+        }
+      ]
+    },
+    {
+      "instrument": "deep",
+      "name": "bass",
+      "notes": [
+        {
+          "at": 0,
+          "pitch": "D2",
+          "len": 1.75,
+          "vel": 0.8
+        },
+        {
+          "at": 2,
+          "pitch": "G2",
+          "len": 1.75,
+          "vel": 0.8
+        },
+        {
+          "at": "logo",
+          "pitch": "C2",
+          "len": 5,
+          "vel": 0.9
+        }
+      ]
+    }
+  ]
+}

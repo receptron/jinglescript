@@ -32,6 +32,7 @@ const GM: Record<InstrumentName, GmSound> = {
   vibraphone: { program: 11 },
   musicbox: { program: 10 },
   grandpiano: { program: 0 },
+  electricpiano: { program: 4 },
   organ: { program: 16 },
   ukulele: { program: 24 },
   piccolo: { program: 72 },

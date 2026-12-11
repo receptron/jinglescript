@@ -387,7 +387,7 @@ table so adding a name without an implementation is a type error.
 | `vibraphone` | Modes 1×, 4×, 10×; long decay; 5.5 Hz amplitude tremolo | Good |
 | `musicbox` | Octave up; modes 1×, 5.4×, 13.1×; 2.5 ms pluck tick | Good (improved version in `instruments2.py`) |
 | `piano` | Inharmonic partials `k·f·√(1+B·k²)` (B≈0.0004), three detuned strings per note, two-stage decay, hammer noise | Good |
-| `electricpiano` | Not in the prototype (added 2026-12-10). A tine swinging past a magnetic pickup: the pickup's bell-shaped flux curve as a degree-6 Taylor series, so the output is a sum of damped harmonics that grow with velocity and die away faster than the fundamental; the tine's bending modes at 6.27× and 17.55×; a soft hammer thump; dampers and pedal. Variants `classic`, `mellow`, `bright` (pickup nearer or farther), `tremolo` | **Not yet heard by the user** |
+| `electricpiano` | Not in the prototype (added 2026-12-10). A tine swinging past a magnetic pickup: the pickup's bell-shaped flux curve as a degree-6 Taylor series, so the output is a sum of damped harmonics that grow with velocity and die away faster than the fundamental; the tine's bending modes at 6.27× and 17.55×; a soft hammer thump; dampers and pedal. Variants `classic`, `mellow`, `bright` (pickup nearer or farther), `tremolo` | User (2026-12-11): sounds like an electric piano. Variants and constants not judged |
 | `organ` | Drawbar additive (16′ 8′ 4′ 2⅔′ 2′ 1⅓′), 6.2 Hz wobble, key click, ADSR with hold | Good |
 | `ukulele` | Prototype: Karplus–Strong (loss 0.996), raw-noise pluck; heard as a koto. Rebuilt soft: low-passed, pluck-position-combed excitation, damping in the loop (delay compensated), decay time per note, output low-pass; the user picked the softest of three candidates | Rebuilt |
 | `piccolo` | Octave up, sine + weak 2nd/3rd harmonics, breath noise, delayed 5.5 Hz vibrato, ADSR | **Synthetic-sounding** — label it so |
@@ -1678,3 +1678,7 @@ Decided:
   ring times, tine-mode levels, tremolo depth) is a first guess to be tuned by the user's ear,
   and whether it should be labelled synthetic is the user's call. Not measured with the LLM
   evaluation (one request added: `epiano-lofi`).
+- 2026-12-11 — User listened to the eight MP3s in `out/electricpiano/`: "エレピっぽく聞こえる。
+  他のことはよくわからない。" So `electricpiano` stays `synthetic: false`. The four variants and
+  the constants (bark, ring times, the attack's tine modes, tremolo depth) were not judged and
+  stay at their first values.

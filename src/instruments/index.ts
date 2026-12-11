@@ -1,6 +1,7 @@
 // The built-in instruments and sound effects (src/sounds/). Adding a name to INSTRUMENT_NAMES without an entry
 // in INSTRUMENTS is a type error.
 import { clap } from "./clap.ts";
+import { electricpiano } from "./electricpiano.ts";
 import { grandpiano } from "./grandpiano.ts";
 import { glockenspiel } from "./glockenspiel.ts";
 import { marimba } from "./marimba.ts";
@@ -63,6 +64,7 @@ export const INSTRUMENT_NAMES = [
   "vibraphone",
   "musicbox",
   "grandpiano",
+  "electricpiano",
   "organ",
   "ukulele",
   "piccolo",
@@ -134,6 +136,7 @@ export const INSTRUMENTS: Record<InstrumentName, Instrument> = {
   vibraphone,
   musicbox,
   grandpiano,
+  electricpiano,
   organ,
   ukulele,
   piccolo,

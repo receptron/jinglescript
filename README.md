@@ -26,9 +26,9 @@ sound in a panel) or as JSON, and hear it rendered in the page (no server).
 - Cues are named moments (`"hit": { "seconds": 1.5 }`); notes are placed on them, and the timing map
   reports them, so an animation reads `cues.hit` instead of hard-coding a time.
 
-**Status: early (0.x).** Twelve instruments (marimba, xylophone, glockenspiel, vibraphone, music
-box, piano, grandpiano (sampled), organ, ukulele, piccolo and trumpet — both synthetic-sounding —
-and clap) and twenty-five sound effects: eleven synthesized (clock, footsteps, heels, tapdance,
+**Status: early (0.x).** Thirteen instruments (marimba, xylophone, glockenspiel, vibraphone, music
+box, piano, grandpiano (sampled), electricpiano (modelled tines and pickups), organ, ukulele,
+piccolo and trumpet — both synthetic-sounding — and clap) and twenty-five sound effects: eleven synthesized (clock, footsteps, heels, tapdance,
 knock, pistol, laser, whoosh, riser, impact, pop), nine recorded (ding, glass, metal, punch, book,
 door, dice, cards, cloth) and five generated with Stable Audio 3 (applause, shutter, coin, page,
 droplet), plus recorded surfaces for footsteps.
@@ -317,6 +317,12 @@ listInstruments() / `jinglescript instruments`. Rules of thumb:
   `"pedal": [{ "at": 0, "until": 4 }, { "at": 4, "until": 8 }]`, a new stretch where the harmony
   changes. Striking a key again stops the note still ringing on it. A piece written for two hands
   on two tracks needs the pedal on both.
+- **electricpiano** is a modelled tine electric piano (range E1–C7), for mellow chords, lo-fi, soul
+  and city pop. `vel` changes its tone, not only its level: around 0.4–0.6 it is round and
+  bell-like, from 0.9 it barks. It has dampers like grandpiano — write `len` for short chords and
+  use the track's `pedal` to let them ring. `"variant"` on a note can be "mellow" (rounder),
+  "bright" (more bark) or "tremolo"; for a whole track, define
+  `"instruments": { "trem": { "base": "electricpiano", "variant": "tremolo" } }` and use "trem".
 - **musicbox** and **piccolo** sound an octave above the written pitch.
 - **piccolo** and **trumpet** sound synthetic; use them for a playful line, not for realism.
 - **clap** takes no pitch. Use `repeat` for claps on every beat. The default is a drum-machine

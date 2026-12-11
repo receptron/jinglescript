@@ -387,6 +387,7 @@ table so adding a name without an implementation is a type error.
 | `vibraphone` | Modes 1×, 4×, 10×; long decay; 5.5 Hz amplitude tremolo | Good |
 | `musicbox` | Octave up; modes 1×, 5.4×, 13.1×; 2.5 ms pluck tick | Good (improved version in `instruments2.py`) |
 | `piano` | Inharmonic partials `k·f·√(1+B·k²)` (B≈0.0004), three detuned strings per note, two-stage decay, hammer noise | Good |
+| `electricpiano` | Not in the prototype (added 2026-12-10). A tine swinging past a magnetic pickup: the pickup's bell-shaped flux curve as a degree-6 Taylor series, so the output is a sum of damped harmonics that grow with velocity and die away faster than the fundamental; the tine's bending modes at 6.27× and 17.55×; a soft hammer thump; dampers and pedal. Variants `classic`, `mellow`, `bright` (pickup nearer or farther), `tremolo` | **Not yet heard by the user** |
 | `organ` | Drawbar additive (16′ 8′ 4′ 2⅔′ 2′ 1⅓′), 6.2 Hz wobble, key click, ADSR with hold | Good |
 | `ukulele` | Prototype: Karplus–Strong (loss 0.996), raw-noise pluck; heard as a koto. Rebuilt soft: low-passed, pluck-position-combed excitation, damping in the loop (delay compensated), decay time per note, output low-pass; the user picked the softest of three candidates | Rebuilt |
 | `piccolo` | Octave up, sine + weak 2nd/3rd harmonics, breath noise, delayed 5.5 Hz vibrato, ADSR | **Synthetic-sounding** — label it so |
@@ -1661,3 +1662,19 @@ Decided:
   other value. Now both say: leave `view` out, and give "waveform" only when the user asks to
   see the waveform. The lesson's example call no longer passes `view`. Not measured with the
   LLM evaluation; to be seen in MulmoChat.
+- 2026-12-10 — `electricpiano` (1.8.0; user: "エレピを追加するPRを作って", after a post about a
+  tine electric piano in the browser — nothing of it is used, it publishes no source). A model of
+  its own, written as a sum of damped sines: the tine swings as A·e^(−t/τ)·sin(ωt), the pickup's
+  flux is 1/(1+(x−x₀)²) cut off at degree 6, and the output is its time derivative, so every
+  harmonic's level and decay follow from the swing and nothing passes through a nonlinearity
+  sample by sample (no aliasing to filter out). `vel` sets the swing: at C4, the second and third
+  harmonics are −24 and −27 dB under the fundamental at vel 0.4 and −11 and −10 dB at vel 1
+  (classic). Variants move the pickup (`mellow` 0.9, `classic` 0.5, `bright` 0.35 pickup widths
+  from the tine) or add a 5 Hz tremolo. It has dampers like grandpiano (`len`, `pedal`). Range
+  E1–C7. Measured: the quality checks without ears pass for all four variants (finite, onset ramp,
+  ends in silence, no DC, energy above 0.4545·fs under 1e-5, in tune within 10 cents, C5 within
+  0.5 LU of the marimba); examples `a-electricpiano.json` and `electric-piano-chords.json` render
+  at −14 LUFS. MIDI export: GM program 4. **Not heard by anyone yet**: every constant (swing,
+  ring times, tine-mode levels, tremolo depth) is a first guess to be tuned by the user's ear,
+  and whether it should be labelled synthetic is the user's call. Not measured with the LLM
+  evaluation (one request added: `epiano-lofi`).

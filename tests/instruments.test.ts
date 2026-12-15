@@ -26,6 +26,12 @@ const variantsOf = (name: InstrumentName): (string | undefined)[] => {
   const variants = INSTRUMENTS[name].descriptor.variants;
   return variants.length > 0 ? [...variants] : [undefined];
 };
+/**
+ * Cents the measured pitch may be off. The shamisen's sawari is a partial 1.007× the fundamental (12 cents
+ * sharp, on purpose: the buzz of the string touching the bridge), and it is what the peak finder
+ * lands on in the upper register.
+ */
+const TUNING_TOLERANCE_CENTS: Partial<Record<InstrumentName, number>> = { shamisen: 15 };
 const peakOf = (x: Float32Array) => x.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
 
 /** Pitches across an instrument's range: both ends and every third semitone between. */
@@ -137,7 +143,7 @@ describe.each(INSTRUMENT_NAMES)("%s (quality checks without ears)", (name) => {
     for (const midi of checks) {
       if (midi === undefined) continue;
       const x = note(name, midi);
-      expect(Math.abs(pitchError(x, midiToFrequency(midi + descriptor.transpose), 0.25, 0.5))).toBeLessThanOrEqual(10);
+      expect(Math.abs(pitchError(x, midiToFrequency(midi + descriptor.transpose), 0.25, 0.5))).toBeLessThanOrEqual(TUNING_TOLERANCE_CENTS[name] ?? 10);
     }
   });
 

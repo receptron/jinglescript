@@ -390,6 +390,8 @@ table so adding a name without an implementation is a type error.
 | `electricpiano` | Not in the prototype (added 2026-12-10). A tine swinging past a magnetic pickup: the pickup's bell-shaped flux curve as a degree-6 Taylor series, so the output is a sum of damped harmonics that grow with velocity and die away faster than the fundamental; the tine's bending modes at 6.27× and 17.55×; a soft hammer thump; dampers and pedal. Variants `classic`, `mellow`, `bright` (pickup nearer or farther), `tremolo` | User (2026-12-11): sounds like an electric piano. Variants and constants not judged |
 | `organ` | Drawbar additive (16′ 8′ 4′ 2⅔′ 2′ 1⅓′), 6.2 Hz wobble, key click, ADSR with hold | Good |
 | `ukulele` | Prototype: Karplus–Strong (loss 0.996), raw-noise pluck; heard as a koto. Rebuilt soft: low-passed, pluck-position-combed excitation, damping in the loop (delay compensated), decay time per note, output low-pass; the user picked the softest of three candidates | Rebuilt |
+| `shakuhachi` | Not in the prototype (promoted 2026-12-15 from the user-approved `out/tsukimachi/score.json`). Written in the block vocabulary and played by the block engine: four sine partials with their own envelopes, band-passed white and pink breath noise, an exponential scoop up to the pitch and a late 4.4–5.4 Hz vibrato. Variants `mid` (default), `open`, `long`, `short`, `murai`, `end` — the six hand-tuned articulations of the piece | User approved the sounds as used in *Tsukimachi*; realism, variants outside it and the range D4–D6 not judged |
+| `shamisen` | Not in the prototype (promoted 2026-12-15, as above). A plucked `string` (pluck 4200–7000 Hz, body 5800 Hz) with the bachi's knock (pink noise at 170 Hz), a 900 Hz skin tap, the sawari (modes at 1.007×, 5.03×, 7.06×, 11.2× and a 3.5 kHz ring). Variants `mid` (default), `low`, `high`, `hit` | As above; range C3–C6 not judged |
 | `piccolo` | Octave up, sine + weak 2nd/3rd harmonics, breath noise, delayed 5.5 Hz vibrato, ADSR | **Synthetic-sounding** — label it so |
 | `trumpet` | Harmonics 1…13 with brightness rising with the envelope, lip "scoop" into pitch, delayed vibrato | **Synthetic-sounding** — label it so |
 | `clap` | Prototype: four bursts of near-white noise; the user found it not good. Rebuilt as band-limited noise (~1–2 kHz) with variants `studio` (default, the user's pick), `snappy`, `hands`, `group` | Rebuilt |
@@ -1682,3 +1684,18 @@ Decided:
   他のことはよくわからない。" So `electricpiano` stays `synthetic: false`. The four variants and
   the constants (bark, ring times, the attack's tine modes, tremolo depth) were not judged and
   stay at their first values.
+- 2026-12-15 — `shakuhachi` and `shamisen` promoted from the user-approved score
+  `out/tsukimachi/score.json` (the `out/` files are untouched). Each variant is that score's block
+  definition verbatim (`src/instruments/shakuhachi.ts`, `shamisen.ts`), played by the block engine
+  through the new `src/custom/blocks-instrument.ts` (the finishing and marimba balancing that
+  custom instruments get, moved out of `custom/instruments.ts` so a built-in can use them without
+  an import cycle through the registry; behaviour unchanged). Variants: shakuhachi `mid` (default),
+  `open`, `long`, `short`, `murai`, `end`; shamisen `mid` (default), `low`, `high`, `hit`.
+  `examples/tsukimachi.json` is the same score with the ten instruments replaced by the two
+  built-ins and a `variant` on each note; `inhale` and `breathTail` stay custom effects. Same
+  tracks, mix, cues and seed 1108: **the render's WAV is bit-identical to `out/tsukimachi/duo.wav`**
+  (whole file, 10 368 074 bytes, and its PCM). Measured: the quality checks without ears pass for
+  all ten variants over D4–D6 and C3–C6, except that "in tune" needed ±15 cents for the shamisen,
+  whose sawari is a partial 1.007× the fundamental (12 cents sharp, kept as approved) and which the
+  peak finder lands on. MIDI export: GM programs 77 and 106. Not set: `synthetic` is false for both
+  (the user approved the piece, not the realism). Not measured with the LLM evaluation.

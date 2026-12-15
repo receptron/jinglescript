@@ -8,6 +8,8 @@ import { marimba } from "./marimba.ts";
 import { musicbox } from "./musicbox.ts";
 import { organ } from "./organ.ts";
 import { piccolo } from "./piccolo.ts";
+import { shakuhachi } from "./shakuhachi.ts";
+import { shamisen } from "./shamisen.ts";
 import { trumpet } from "./trumpet.ts";
 import { ukulele } from "./ukulele.ts";
 import { vibraphone } from "./vibraphone.ts";
@@ -67,6 +69,8 @@ export const INSTRUMENT_NAMES = [
   "electricpiano",
   "organ",
   "ukulele",
+  "shamisen",
+  "shakuhachi",
   "piccolo",
   "trumpet",
   "clap",
@@ -139,6 +143,8 @@ export const INSTRUMENTS: Record<InstrumentName, Instrument> = {
   electricpiano,
   organ,
   ukulele,
+  shamisen,
+  shakuhachi,
   piccolo,
   trumpet,
   clap,

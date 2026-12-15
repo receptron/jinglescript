@@ -130,6 +130,13 @@ export const OscBlockSchema = z
   })
   .describe('An oscillator following the note\'s pitch: { "osc": "saw", "level": 0.6 }. Band-limited by the engine.');
 
+export const ModeTremoloSchema = z
+  .strictObject({
+    rate: z.number().min(0.1).max(40).default(5.5).describe("Level wobbles per second (5–6 is natural; 30+ is a buzz)."),
+    depth: z.number().min(0).max(1).default(0.25).describe("How far this partial's level dips, 0–1 (0.15 shimmers, 0.5 pulses, 1 goes silent at each dip)."),
+  })
+  .describe("A level wobble on this partial alone: the others, and the sound's own `lfo` tremolo block, are unaffected. It starts at full level.");
+
 export const ModeSchema = z.strictObject({
   ratio: z
     .number()
@@ -145,6 +152,7 @@ export const ModeSchema = z.strictObject({
     .describe(
       "Seconds this partial takes to rise linearly from silence to its `level` before it starts to decay: 0 or left out is a strike; 0.02–0.05 a soft strike; 0.3+ a swell that peaks after the others have started to fade. Adds to the note's length, up to the 10 s cap.",
     ),
+  tremolo: ModeTremoloSchema.optional(),
 });
 
 export const ModesBlockSchema = z

@@ -214,34 +214,60 @@ function renderOsc(out: Float32Array, osc: OscBlock, frequency: number, curve: F
   }
 }
 
+/** A mode that the plain damped-sine path cannot render: one with its own attack or tremolo. */
+const isShaped = (mode: Mode): boolean => (mode.attack !== undefined && mode.attack > 0) || mode.tremolo !== undefined;
+
 /**
- * A mode with an attack: a damped sine that rises linearly from silence to `level` over `attack`
- * seconds and only then starts to decay, so `decay` and the pitch's ring factor (in `tau`) apply to
- * the decay alone. The sine is a rotation (no per-sample sin) unless the pitch glides.
+ * A mode with an attack and/or a tremolo of its own. The damped sine rises linearly from silence to
+ * `level` over `attack` seconds and only then starts to decay, so `decay` and the pitch's ring
+ * factor (in `tau`) apply to the decay alone; the tremolo then dips its level by up to `depth` at
+ * `rate`, starting at full level, as the whole-sound tremolo does. Everything is added to `out` mode
+ * by mode, so no other partial is touched. The sine and the tremolo are rotations (no per-sample
+ * sin or cos); only a gliding pitch needs a sin per sample.
  */
-function renderSwellingMode(out: Float32Array, mode: Mode, frequency: number, curve: Float64Array | undefined, tau: number, sampleRate: number): void {
+function renderShapedMode(out: Float32Array, mode: Mode, frequency: number, curve: Float64Array | undefined, tau: number, sampleRate: number): void {
   const riseSamples = Math.round((mode.attack ?? 0) * sampleRate);
   const fall = dmath.exp(-1 / (tau * sampleRate));
   const step = (TWO_PI * frequency) / sampleRate;
+  const tone = rotor(step);
+  const dip = tremoloDip(mode.tremolo, sampleRate);
+  let phase = 0;
+  let decayed = mode.level;
+  for (let i = 0; i < out.length; i++) {
+    const rise = i < riseSamples ? (mode.level * i) / riseSamples : decayed;
+    out[i] = (out[i] ?? 0) + rise * dip() * (curve === undefined ? tone.sin() : dmath.sin(phase));
+    tone.turn();
+    phase = curve === undefined ? 0 : (phase + step * (curve[i] ?? 1)) % TWO_PI;
+    if (i >= riseSamples) decayed *= fall;
+  }
+}
+
+/** A unit vector turning by `step` radians per `turn()`: sine and cosine by repeated rotation, no per-sample sin or cos. */
+function rotor(step: number): { sin: () => number; cos: () => number; turn: () => void } {
   const cw = dmath.cos(step);
   const sw = dmath.sin(step);
   let s = 0;
   let c = 1;
-  let phase = 0;
-  let decayed = mode.level;
-  for (let i = 0; i < out.length; i++) {
-    const amp = i < riseSamples ? (mode.level * i) / riseSamples : decayed;
-    out[i] = (out[i] ?? 0) + amp * (curve === undefined ? s : dmath.sin(phase));
-    if (curve === undefined) {
+  return {
+    sin: () => s,
+    cos: () => c,
+    turn: () => {
       const next = s * cw + c * sw;
       c = c * cw - s * sw;
       s = next;
-    } else {
-      phase += step * (curve[i] ?? 1);
-      if (phase > TWO_PI) phase -= TWO_PI;
-    }
-    if (i >= riseSamples) decayed *= fall;
-  }
+    },
+  };
+}
+
+/** The gain of a partial's tremolo, one call per sample: full at the start, dipping by up to `depth` at `rate`. 1 throughout without one. */
+function tremoloDip(tremolo: Mode["tremolo"], sampleRate: number): () => number {
+  if (tremolo === undefined) return () => 1;
+  const wobble = rotor((TWO_PI * tremolo.rate) / sampleRate);
+  return () => {
+    const gain = 1 - (tremolo.depth * (1 - wobble.cos())) / 2;
+    wobble.turn();
+    return gain;
+  };
 }
 
 function renderModes(out: Float32Array, block: ModesBlock, pitch: NotePitch, curve: Float64Array | undefined, sampleRate: number, scale: number): void {
@@ -252,8 +278,8 @@ function renderModes(out: Float32Array, block: ModesBlock, pitch: NotePitch, cur
     const f = pitch.frequency * mode.ratio;
     if (f * highest >= limit) continue;
     const tau = ((mode.decay * scale) / RING_TIME_CONSTANTS) * low;
-    if (mode.attack !== undefined && mode.attack > 0) {
-      renderSwellingMode(out, mode, f, curve, tau, sampleRate);
+    if (isShaped(mode)) {
+      renderShapedMode(out, mode, f, curve, tau, sampleRate);
       continue;
     }
     if (curve === undefined) {

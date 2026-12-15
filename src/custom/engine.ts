@@ -14,6 +14,7 @@ import { MAX_NOTE_SECONDS, type Block, type BlocksDefinition, type Env, type Fil
 
 type OscBlock = Extract<Block, { osc: unknown }>;
 type ModesBlock = Extract<Block, { modes: unknown }>;
+type Mode = ModesBlock["modes"][number];
 type NoiseBlock = Extract<Block, { noise: unknown }>;
 type StringBlock = Extract<Block, { string: unknown }>;
 type FilterBlock = Extract<Block, { filter: unknown }>;
@@ -106,12 +107,18 @@ export function pitchOf(definition: BlocksDefinition, input: SynthInput): NotePi
   return { frequency: input.frequency ?? midiToFrequency(fallbackMidi), midi: input.midi ?? fallbackMidi };
 }
 
+/** Seconds the longest mode takes to ring out: its own attack, then its decay (the only part `scale` and the pitch stretch). */
+function modesSeconds(block: ModesBlock, pitch: NotePitch, scale: number): number {
+  const low = lowFactor(block.lowRingsLonger, pitch.midi);
+  return Math.max(...block.modes.map((m) => (m.attack ?? 0) + m.decay * scale * low));
+}
+
 /** How long one source rings by itself, seconds (Infinity for a tone that never stops). */
 function sourceSeconds(source: Source, plan: Plan, pitch: NotePitch, hold: number, scale: number): number {
   const env = ownEnv(source);
   if (env !== undefined) return ("noise" in source ? source.at : 0) + envSeconds(env, hold, scale);
   let natural: number;
-  if ("modes" in source) natural = Math.max(...source.modes.map((m) => m.decay)) * scale * lowFactor(source.lowRingsLonger, pitch.midi);
+  if ("modes" in source) natural = modesSeconds(source, pitch, scale);
   else if ("string" in source) natural = source.string.ring * scale * Math.sqrt(MIDDLE_C_HZ / pitch.frequency);
   else if ("noise" in source) natural = source.at + (source.burst ?? (source.decay ?? DEFAULT_NOISE_DECAY) * scale);
   else natural = plan.env === undefined ? hold + BARE_RELEASE_SECONDS : Infinity;
@@ -207,6 +214,36 @@ function renderOsc(out: Float32Array, osc: OscBlock, frequency: number, curve: F
   }
 }
 
+/**
+ * A mode with an attack: a damped sine that rises linearly from silence to `level` over `attack`
+ * seconds and only then starts to decay, so `decay` and the pitch's ring factor (in `tau`) apply to
+ * the decay alone. The sine is a rotation (no per-sample sin) unless the pitch glides.
+ */
+function renderSwellingMode(out: Float32Array, mode: Mode, frequency: number, curve: Float64Array | undefined, tau: number, sampleRate: number): void {
+  const riseSamples = Math.round((mode.attack ?? 0) * sampleRate);
+  const fall = dmath.exp(-1 / (tau * sampleRate));
+  const step = (TWO_PI * frequency) / sampleRate;
+  const cw = dmath.cos(step);
+  const sw = dmath.sin(step);
+  let s = 0;
+  let c = 1;
+  let phase = 0;
+  let decayed = mode.level;
+  for (let i = 0; i < out.length; i++) {
+    const amp = i < riseSamples ? (mode.level * i) / riseSamples : decayed;
+    out[i] = (out[i] ?? 0) + amp * (curve === undefined ? s : dmath.sin(phase));
+    if (curve === undefined) {
+      const next = s * cw + c * sw;
+      c = c * cw - s * sw;
+      s = next;
+    } else {
+      phase += step * (curve[i] ?? 1);
+      if (phase > TWO_PI) phase -= TWO_PI;
+    }
+    if (i >= riseSamples) decayed *= fall;
+  }
+}
+
 function renderModes(out: Float32Array, block: ModesBlock, pitch: NotePitch, curve: Float64Array | undefined, sampleRate: number, scale: number): void {
   const limit = sampleRate * MAX_PARTIAL_FRACTION;
   const highest = curve === undefined ? 1 : curve.reduce((m, v) => Math.max(m, v), 0);
@@ -215,6 +252,10 @@ function renderModes(out: Float32Array, block: ModesBlock, pitch: NotePitch, cur
     const f = pitch.frequency * mode.ratio;
     if (f * highest >= limit) continue;
     const tau = ((mode.decay * scale) / RING_TIME_CONSTANTS) * low;
+    if (mode.attack !== undefined && mode.attack > 0) {
+      renderSwellingMode(out, mode, f, curve, tau, sampleRate);
+      continue;
+    }
     if (curve === undefined) {
       addDampedSine(out, (TWO_PI * f) / sampleRate, mode.level, tau, sampleRate);
       continue;

@@ -138,8 +138,13 @@ export const ModeSchema = z.strictObject({
     .describe("Frequency as a multiple of the note's. Bars and bells have inharmonic ratios (marimba 1, 3.93, 9.2; glockenspiel 1, 2.76, 5.4, 8.93)."),
   level: z.number().min(0).max(1).describe("Level 0–1."),
   decay: seconds(0.01, 15).describe(
-    "Seconds until this partial has faded to silence (-60 dB); notes are cut (with a fade) at 10 s. Higher partials usually die sooner.",
+    "Seconds until this partial has faded to silence (-60 dB), counted from its peak; notes are cut (with a fade) at 10 s. Higher partials usually die sooner.",
   ),
+  attack: seconds(0, 1)
+    .optional()
+    .describe(
+      "Seconds this partial takes to rise linearly from silence to its `level` before it starts to decay: 0 or left out is a strike; 0.02–0.05 a soft strike; 0.3+ a swell that peaks after the others have started to fade. Adds to the note's length, up to the 10 s cap.",
+    ),
 });
 
 export const ModesBlockSchema = z

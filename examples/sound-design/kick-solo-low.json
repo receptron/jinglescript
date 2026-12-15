@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/jinglescript-1.json",
+  "format": "jinglescript/1",
+  "title": "Kick component alone: low",
+  "tempo": 100,
+  "seed": 7,
+  "master": {
+    "reverb": "none"
+  },
+  "length": {
+    "seconds": 4.2
+  },
+  "instruments": {
+    "low": {
+      "description": "Kick low end: a quiet sine an octave under the note.",
+      "blocks": [
+        {
+          "osc": "sine",
+          "ratio": 0.5,
+          "env": {
+            "attack": 0.004,
+            "decay": 0.35
+          }
+        }
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "instrument": "low",
+      "name": "low",
+      "notes": [
+        {
+          "pitch": "A1",
+          "at": 0,
+          "vel": 0.9
+        },
+        {
+          "pitch": "A1",
+          "at": 1,
+          "vel": 0.9
+        },
+        {
+          "pitch": "A1",
+          "at": 2,
+          "vel": 0.9
+        },
+        {
+          "pitch": "A1",
+          "at": 3,
+          "vel": 0.9
+        }
+      ]
+    }
+  ]
+}

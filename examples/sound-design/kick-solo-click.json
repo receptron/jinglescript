@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/jinglescript-1.json",
+  "format": "jinglescript/1",
+  "title": "Kick component alone: click",
+  "tempo": 100,
+  "seed": 7,
+  "master": {
+    "reverb": "none"
+  },
+  "length": {
+    "seconds": 4.2
+  },
+  "instruments": {
+    "click": {
+      "description": "Kick click: 4 ms of band-passed noise, the beater.",
+      "blocks": [
+        {
+          "noise": "white",
+          "burst": 0.004,
+          "filter": {
+            "type": "bandpass",
+            "cutoff": 4000,
+            "q": 1
+          }
+        }
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "instrument": "click",
+      "name": "click",
+      "notes": [
+        {
+          "at": 0,
+          "vel": 0.9
+        },
+        {
+          "at": 1,
+          "vel": 0.9
+        },
+        {
+          "at": 2,
+          "vel": 0.9
+        },
+        {
+          "at": 3,
+          "vel": 0.9
+        }
+      ]
+    }
+  ]
+}

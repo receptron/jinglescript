@@ -1,0 +1,106 @@
+{
+  "$schema": "../../schema/jinglescript-1.json",
+  "format": "jinglescript/1",
+  "title": "Kick without its click (same seed, same notes)",
+  "tempo": 100,
+  "seed": 7,
+  "master": {
+    "reverb": "none"
+  },
+  "length": {
+    "seconds": 4.2
+  },
+  "instruments": {
+    "body": {
+      "description": "Kick body: a sine that falls from two octaves above the note.",
+      "blocks": [
+        {
+          "osc": "sine",
+          "env": {
+            "attack": 0.002,
+            "decay": 0.5
+          }
+        },
+        {
+          "pitchEnv": {
+            "from": 24,
+            "to": 0,
+            "time": 0.08,
+            "curve": "exp"
+          }
+        }
+      ]
+    },
+    "low": {
+      "description": "Kick low end: a quiet sine an octave under the note.",
+      "blocks": [
+        {
+          "osc": "sine",
+          "ratio": 0.5,
+          "env": {
+            "attack": 0.004,
+            "decay": 0.35
+          }
+        }
+      ]
+    },
+    "ring": {
+      "description": "Kick ring: a short, higher tone that gives the body a pitch.",
+      "blocks": [
+        {
+          "osc": "sine",
+          "ratio": 3.5,
+          "env": {
+            "attack": 0.002,
+            "decay": 0.1
+          }
+        }
+      ]
+    },
+    "kick": {
+      "layers": [
+        {
+          "base": "body",
+          "gain": 0
+        },
+        {
+          "base": "low",
+          "gain": -6
+        },
+        {
+          "base": "ring",
+          "gain": -14
+        }
+      ],
+      "description": "Kick: body + low + ring."
+    }
+  },
+  "tracks": [
+    {
+      "instrument": "kick",
+      "name": "kick",
+      "notes": [
+        {
+          "at": 0,
+          "pitch": "A1",
+          "vel": 0.9
+        },
+        {
+          "at": 1,
+          "pitch": "A1",
+          "vel": 0.9
+        },
+        {
+          "at": 2,
+          "pitch": "A1",
+          "vel": 0.9
+        },
+        {
+          "at": 3,
+          "pitch": "A1",
+          "vel": 0.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schema/jinglescript-1.json",
+  "format": "jinglescript/1",
+  "title": "Organic percussion: the same hits with a fixed sequence of tuning and level changes",
+  "tempo": 100,
+  "seed": 7,
+  "master": {
+    "reverb": "none"
+  },
+  "length": {
+    "seconds": 4.5
+  },
+  "instruments": {
+    "perc": {
+      "blocks": [
+        {
+          "osc": "sine",
+          "level": 0.8,
+          "env": {
+            "attack": 0.002,
+            "decay": 0.25
+          }
+        },
+        {
+          "noise": "white",
+          "decay": 0.09,
+          "level": 0.6,
+          "filter": {
+            "type": "bandpass",
+            "cutoff": 1500,
+            "q": 1.5
+          }
+        },
+        {
+          "pitchEnv": {
+            "from": 7,
+            "to": 0,
+            "time": 0.05,
+            "curve": "exp"
+          }
+        }
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "instrument": "perc",
+      "notes": [
+        {
+          "at": 0,
+          "pitch": "D3",
+          "detune": 0,
+          "vel": 0.85
+        },
+        {
+          "at": 0.5,
+          "pitch": "D3",
+          "detune": -6,
+          "vel": 0.7
+        },
+        {
+          "at": 1,
+          "pitch": "D3",
+          "detune": 5,
+          "vel": 0.8
+        },
+        {
+          "at": 1.5,
+          "pitch": "D3",
+          "detune": -3,
+          "vel": 0.65
+        },
+        {
+          "at": 2,
+          "pitch": "D3",
+          "detune": 4,
+          "vel": 0.9
+        },
+        {
+          "at": 2.5,
+          "pitch": "D3",
+          "detune": -8,
+          "vel": 0.72
+        },
+        {
+          "at": 3,
+          "pitch": "D3",
+          "detune": 2,
+          "vel": 0.78
+        },
+        {
+          "at": 3.5,
+          "pitch": "D3",
+          "detune": -4,
+          "vel": 0.68
+        }
+      ]
+    }
+  ]
+}

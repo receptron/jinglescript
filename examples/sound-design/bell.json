@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schema/jinglescript-1.json",
+  "format": "jinglescript/1",
+  "title": "Metallic bell: inharmonic modes, shorter decays up the series",
+  "tempo": 100,
+  "seed": 7,
+  "master": {
+    "reverb": "none"
+  },
+  "length": {
+    "seconds": 8
+  },
+  "instruments": {
+    "bell": {
+      "blocks": [
+        {
+          "modes": [
+            {
+              "ratio": 1,
+              "level": 1,
+              "decay": 5
+            },
+            {
+              "ratio": 2.76,
+              "level": 0.5,
+              "decay": 3
+            },
+            {
+              "ratio": 5.4,
+              "level": 0.3,
+              "decay": 1.8
+            },
+            {
+              "ratio": 8.93,
+              "level": 0.2,
+              "decay": 1.1
+            },
+            {
+              "ratio": 13.34,
+              "level": 0.1,
+              "decay": 0.6
+            }
+          ]
+        },
+        {
+          "noise": "white",
+          "burst": 0.003,
+          "level": 0.1
+        }
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "instrument": "bell",
+      "notes": [
+        {
+          "at": 0,
+          "pitch": "E5",
+          "vel": 0.8
+        },
+        {
+          "at": 3,
+          "pitch": "E5",
+          "vel": 0.8
+        }
+      ]
+    }
+  ]
+}

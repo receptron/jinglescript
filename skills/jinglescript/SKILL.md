@@ -41,6 +41,9 @@ note happens. You write the score; the CLI checks and renders it. Everything run
   change in the score.
 - To hear an instrument across its range before choosing it:
   `npx -y jinglescript demo <instrument> -o jingles/demo/`.
+- To design a sound (a kick, a bass, a bell) rather than pick one, the guide's "Designing a sound"
+  has the decision table; runnable recipes are in `examples/sound-design/` of the
+  [repository](https://github.com/receptron/jinglescript) with the walkthrough in `docs/sound-design.md`.
 - **Sheet music** (a lesson, a melody to read or sing): give the score a `meter` and `key`, every
   note a `len`, and keep notes on the beat grid (the guide's "Sheet music" section). Check with
   `npx -y jinglescript check jingles/<short-name>.json --notation` until it prints no warnings,

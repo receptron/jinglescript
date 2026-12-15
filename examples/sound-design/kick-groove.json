@@ -1,0 +1,166 @@
+{
+  "$schema": "../../schema/jinglescript-1.json",
+  "format": "jinglescript/1",
+  "title": "Groove: the full kick over a sub-bass",
+  "tempo": 100,
+  "seed": 7,
+  "master": {
+    "reverb": "none"
+  },
+  "length": {
+    "seconds": 8.4
+  },
+  "instruments": {
+    "body": {
+      "description": "Kick body: a sine that falls from two octaves above the note.",
+      "blocks": [
+        {
+          "osc": "sine",
+          "env": {
+            "attack": 0.002,
+            "decay": 0.5
+          }
+        },
+        {
+          "pitchEnv": {
+            "from": 24,
+            "to": 0,
+            "time": 0.08,
+            "curve": "exp"
+          }
+        }
+      ]
+    },
+    "low": {
+      "description": "Kick low end: a quiet sine an octave under the note.",
+      "blocks": [
+        {
+          "osc": "sine",
+          "ratio": 0.5,
+          "env": {
+            "attack": 0.004,
+            "decay": 0.35
+          }
+        }
+      ]
+    },
+    "ring": {
+      "description": "Kick ring: a short, higher tone that gives the body a pitch.",
+      "blocks": [
+        {
+          "osc": "sine",
+          "ratio": 3.5,
+          "env": {
+            "attack": 0.002,
+            "decay": 0.1
+          }
+        }
+      ]
+    },
+    "click": {
+      "description": "Kick click: 4 ms of band-passed noise, the beater.",
+      "blocks": [
+        {
+          "noise": "white",
+          "burst": 0.004,
+          "filter": {
+            "type": "bandpass",
+            "cutoff": 4000,
+            "q": 1
+          }
+        }
+      ]
+    },
+    "kick": {
+      "layers": [
+        {
+          "base": "body",
+          "gain": 0
+        },
+        {
+          "base": "low",
+          "gain": -6
+        },
+        {
+          "base": "ring",
+          "gain": -14
+        },
+        {
+          "base": "click",
+          "gain": -10
+        }
+      ],
+      "description": "Kick: body + low + ring + click."
+    },
+    "sub": {
+      "blocks": [
+        {
+          "osc": "sine",
+          "level": 1
+        },
+        {
+          "osc": "sine",
+          "ratio": 2,
+          "level": 0.1
+        },
+        {
+          "osc": "sine",
+          "ratio": 3,
+          "level": 0.05
+        },
+        {
+          "env": {
+            "attack": 0.01,
+            "decay": 0.1,
+            "sustain": 0.9,
+            "release": 0.15
+          }
+        }
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "instrument": "kick",
+      "name": "kick",
+      "notes": [
+        {
+          "at": 0,
+          "pitch": "A1",
+          "vel": 0.9,
+          "repeat": {
+            "every": 1,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "instrument": "sub",
+      "name": "bass",
+      "gain": -3,
+      "notes": [
+        {
+          "at": 0.5,
+          "pitch": "A1",
+          "len": 0.4,
+          "vel": 0.8,
+          "repeat": {
+            "every": 2,
+            "count": 4
+          }
+        },
+        {
+          "at": 1.5,
+          "pitch": "A1",
+          "len": 0.4,
+          "vel": 0.7,
+          "repeat": {
+            "every": 2,
+            "count": 4
+          }
+        }
+      ]
+    }
+  ]
+}

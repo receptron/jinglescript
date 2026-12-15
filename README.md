@@ -480,6 +480,23 @@ silent".
 - You do not set levels: every custom sound is balanced against the marimba, and the engine keeps
   it clean (no aliasing, clicks, DC or runaway levels). Use track `gain` or layer `gain` to mix.
 
+**Designing a sound** (a kick, a bass, a bell): build it in parts, render each part alone, change
+one thing at a time with the same notes and `seed`, and compare. Which form for which job:
+
+| To…                                         | Use                                                                         |
+| ------------------------------------------- | --------------------------------------------------------------------------- |
+| shape one source over time                  | that source's own `env` (osc, noise) or `burst` / `decay`                   |
+| shape the whole sound (one fade, one glide) | a top-level `env` / `pitchEnv` block                                        |
+| colour only the noise                       | the noise block's `filter`                                                  |
+| filter, glide or wobble one tone only       | a separate instrument for it, stacked as a `layers` entry                   |
+| balance parts designed together             | `level` on the blocks of one instrument                                     |
+| balance parts that already sound right solo | `gain` (dB) on each layer: every layer is balanced alone first, then `gain` |
+
+A solo part is balanced to the same loudness as the whole sound, and every render is normalised to
+the master loudness, so judge a part's contribution inside the layered score, not from a solo
+render's level. Runnable recipes (kick, sub-bass, metallic bell, plucked keys, organic percussion)
+are in `examples/sound-design/` with the walkthrough in `docs/sound-design.md`.
+
 ### Lyrics
 
 Words can ride on the melody, so a player shows them karaoke-style: the current line, the next

@@ -1,0 +1,63 @@
+{
+  "$schema": "../../schema/jinglescript-1.json",
+  "format": "jinglescript/1",
+  "title": "Kick component alone: body",
+  "tempo": 100,
+  "seed": 7,
+  "master": {
+    "reverb": "none"
+  },
+  "length": {
+    "seconds": 4.2
+  },
+  "instruments": {
+    "body": {
+      "description": "Kick body: a sine that falls from two octaves above the note.",
+      "blocks": [
+        {
+          "osc": "sine",
+          "env": {
+            "attack": 0.002,
+            "decay": 0.5
+          }
+        },
+        {
+          "pitchEnv": {
+            "from": 24,
+            "to": 0,
+            "time": 0.08,
+            "curve": "exp"
+          }
+        }
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "instrument": "body",
+      "name": "body",
+      "notes": [
+        {
+          "pitch": "A1",
+          "at": 0,
+          "vel": 0.9
+        },
+        {
+          "pitch": "A1",
+          "at": 1,
+          "vel": 0.9
+        },
+        {
+          "pitch": "A1",
+          "at": 2,
+          "vel": 0.9
+        },
+        {
+          "pitch": "A1",
+          "at": 3,
+          "vel": 0.9
+        }
+      ]
+    }
+  ]
+}

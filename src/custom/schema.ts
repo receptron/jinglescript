@@ -130,6 +130,13 @@ export const OscBlockSchema = z
   })
   .describe('An oscillator following the note\'s pitch: { "osc": "saw", "level": 0.6 }. Band-limited by the engine.');
 
+export const ModeTremoloSchema = z
+  .strictObject({
+    rate: z.number().min(0.1).max(40).default(5.5).describe("Level wobbles per second (5–6 is natural; 30+ is a buzz)."),
+    depth: z.number().min(0).max(1).default(0.25).describe("How far this partial's level dips, 0–1 (0.15 shimmers, 0.5 pulses, 1 goes silent at each dip)."),
+  })
+  .describe("A level wobble on this partial alone: the others, and the sound's own `lfo` tremolo block, are unaffected. It starts at full level.");
+
 export const ModeSchema = z.strictObject({
   ratio: z
     .number()
@@ -138,8 +145,14 @@ export const ModeSchema = z.strictObject({
     .describe("Frequency as a multiple of the note's. Bars and bells have inharmonic ratios (marimba 1, 3.93, 9.2; glockenspiel 1, 2.76, 5.4, 8.93)."),
   level: z.number().min(0).max(1).describe("Level 0–1."),
   decay: seconds(0.01, 15).describe(
-    "Seconds until this partial has faded to silence (-60 dB); notes are cut (with a fade) at 10 s. Higher partials usually die sooner.",
+    "Seconds until this partial has faded to silence (-60 dB), counted from its peak; notes are cut (with a fade) at 10 s. Higher partials usually die sooner.",
   ),
+  attack: seconds(0, 1)
+    .optional()
+    .describe(
+      "Seconds this partial takes to rise linearly from silence to its `level` before it starts to decay: 0 or left out is a strike; 0.02–0.05 a soft strike; 0.3+ a swell that peaks after the others have started to fade. Adds to the note's length, up to the 10 s cap.",
+    ),
+  tremolo: ModeTremoloSchema.optional(),
 });
 
 export const ModesBlockSchema = z

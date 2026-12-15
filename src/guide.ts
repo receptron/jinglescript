@@ -250,6 +250,13 @@ silent".
 
 - \`env\` with \`sustain\` 0 is struck (rings out over \`decay\`); \`sustain\` above 0 holds for the
   note's \`len\` like the organ. A source with its own \`env\` ignores the whole sound's.
+- A \`modes\` partial may have its own \`attack\` (seconds, 0–1): it rises from silence to its \`level\`
+  over that time and then decays by its \`decay\`, so an upper partial can swell in after the strike
+  while the fundamental rings: \`{ "ratio": 2.76, "level": 0.3, "decay": 0.8, "attack": 0.025 }\`.
+  The attack adds to the note's length. A partial may also have its own \`tremolo\` (\`{ "rate": 5,
+  "depth": 0.15 }\`, depth 0–1): its level dips by up to \`depth\` at \`rate\`, while the other partials
+  and the sound's \`lfo\` block are unaffected. Use these for one partial that swells or shimmers
+  (an upper bell ring); use the \`lfo\` block to wobble the whole sound.
 - \`"kind": "sfx"\` makes a sound effect: \`pitch\` is the default when a note gives none; \`length\`
   makes it last \`len\` (default \`length\` seconds) and lets notes be placed by \`end\`.
 - getInstrument("marimba") (and the other block built-ins) shows the built-in as blocks: copy it

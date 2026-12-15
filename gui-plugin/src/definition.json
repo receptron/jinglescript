@@ -1,7 +1,7 @@
 {
   "type": "function",
   "name": "manageJingleScript",
-  "description": "Write and render jingles and songs (short music, played or sung, with sound effects) plus a timing map an animation can sync to. Start with action getGuide, then getSchema; write a score; checkScore and fix every error; then renderScore. A long score can be written to a .json file and passed as `path` instead of `score`. Only when the user asks for a song composed by YuE2: composeScore writes a melody and chords for lyrics, and the score it saves is rendered with renderScore. renderScore shows a player with the waveform, cues and beats.",
+  "description": "Write and render jingles and songs (short music, played or sung, with sound effects) plus a timing map an animation can sync to. Start with action getGuide, then getSchema; write a score; checkScore and fix every error; then renderScore. A long score can be written to a .json file and passed as `path` instead of `score`. Only when the user asks for a song composed by YuE2: composeScore writes a melody and chords for lyrics, and the score it saves is rendered with renderScore. To study or compare sounds with numbers instead of ears, analyzeSound renders a score and measures a time window of it (level, spectrum, energy bands, harmonics, envelope). renderScore shows a player with the waveform, cues and beats.",
   "parameters": {
     "type": "object",
     "properties": {
@@ -14,9 +14,10 @@
           "getInstrument",
           "checkScore",
           "renderScore",
+          "analyzeSound",
           "composeScore"
         ],
-        "description": "What to do. The loop: getGuide (how to write a jingle) → getSchema (the exact format) → write a score → checkScore → fix every error → renderScore. listInstruments / getInstrument show the sounds. composeScore has YuE2 (an AI composer) write a melody and chords for lyrics, only when the user asks for that."
+        "description": "What to do. The loop: getGuide (how to write a jingle) → getSchema (the exact format) → write a score → checkScore → fix every error → renderScore. listInstruments / getInstrument show the sounds. analyzeSound measures a rendered window (to compare two versions of a sound, give both the same notes, seed and window). composeScore has YuE2 (an AI composer) write a melody and chords for lyrics, only when the user asks for that."
       },
       "part": {
         "description": "getSchema: one part only (\"score\" is the whole format, \"instrument\" a custom instrument's, \"timing\" the timing map's).",
@@ -81,6 +82,21 @@
       "includeTiming": {
         "description": "renderScore: true to get the whole timing map back (every beat, note and lyric syllable). By default only its summary comes back — tempo, duration, cues, audibleUntil, note counts — which is enough to check that cues land where intended.",
         "type": "boolean"
+      },
+      "windowStart": {
+        "description": "analyzeSound: start of the analyzed window, seconds from the start of the audio (default 0). Start a little before a hit's onset to measure its rise.",
+        "type": "number",
+        "minimum": 0
+      },
+      "windowEnd": {
+        "description": "analyzeSound: end of the window, seconds (default: the end of the audio, at most 30 s after the start; an end past the audio is clamped, and the answer says the window used). At most 30 s.",
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "fundamentalHz": {
+        "description": "analyzeSound: the sound's fundamental in Hz; adds the levels of its first eight harmonics relative to the first (e.g. 55 for A1).",
+        "type": "number",
+        "exclusiveMinimum": 0
       },
       "style": {
         "description": "composeScore: genre, instruments, voice, language and tempo for YuE2, e.g. \"Japanese, bright children's TV jingle, marimba, female vocal, 120 BPM\". Needs YuE2 set up on this machine (YUE2_PYTHON); its weights are CC BY-NC 4.0 (non-commercial; companies need a licence from its authors). Takes 20–40 s. Not repeatable: the same request composes differently on another machine, so keep the score it saves and render or edit that.",

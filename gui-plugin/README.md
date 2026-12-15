@@ -2,7 +2,7 @@
 
 A [GUI Chat Protocol](https://github.com/receptron/gui-chat-protocol/blob/main/spec/GUI_CHAT_PROTOCOL.md) plugin for JingleScript. It offers
 the same single tool as the MCP server, **`manageJingleScript`** (actions `getGuide`, `getSchema`,
-`listInstruments`, `getInstrument`, `checkScore`, `renderScore`, `composeScore`), and adds a **player view**: a
+`listInstruments`, `getInstrument`, `checkScore`, `renderScore`, `analyzeSound`, `composeScore`), and adds a **player view**: a
 successful `renderScore` returns the jingle as `data`, and the view plays it with its waveform,
 beat grid, named cues (click one to jump there) and a lane of notes per track; effects with a
 length (risers, whooshes) show as bars. When the score has lyrics, the view shows them

@@ -70,7 +70,9 @@ They are in the repository only, not the npm package; see [examples/piano/README
 
 `jinglescript mcp` is an MCP server with a single tool, **`manageJingleScript`**. Its `action`
 says what to do: `getGuide`, `getSchema`, `listInstruments`, `getInstrument`, `checkScore`,
-`renderScore`, and `composeScore` (a melody composed by YuE2, when it is set up:
+`renderScore`, `analyzeSound` (measures a time window of the rendered audio: level, spectrum,
+energy by band, harmonics and a hit's envelope, as JSON; library: `analyzeSound(score, { start, end, fundamentalHz })`),
+and `composeScore` (a melody composed by YuE2, when it is set up:
 [Compose with YuE2](#compose-with-yue2-optional)). Rendered files go to the folder given by `--out`
 (default `out/jinglescript`).
 `checkScore` and `renderScore` take the score inline (`score`) or as a file (`path`: a `.json`

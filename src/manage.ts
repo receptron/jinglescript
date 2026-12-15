@@ -27,6 +27,8 @@ import {
   type PlayerData,
   type Presentation,
 } from "./player.ts";
+import { PcmInputError } from "./dsp/analysis.ts";
+import { AnalysisRangeError, analyzeSound, checkAnalyzeOptions, MAX_ANALYSIS_SECONDS } from "./analyze.ts";
 import { render, type RenderProgress, type RenderResult } from "./render.ts";
 import "./render-pool.ts";
 import { SampleDownloadError } from "./samples/fetch-sample.ts";
@@ -38,7 +40,16 @@ import { tagsOf } from "./tags.ts";
 import { COMPOSE_NOTE, composeAction } from "./manage-compose.ts";
 
 export const MANAGE_TOOL = "manageJingleScript";
-export const MANAGE_ACTIONS = ["getGuide", "getSchema", "listInstruments", "getInstrument", "checkScore", "renderScore", "composeScore"] as const;
+export const MANAGE_ACTIONS = [
+  "getGuide",
+  "getSchema",
+  "listInstruments",
+  "getInstrument",
+  "checkScore",
+  "renderScore",
+  "analyzeSound",
+  "composeScore",
+] as const;
 export type ManageAction = (typeof MANAGE_ACTIONS)[number];
 
 /** A score file the tool call names: a `.json` path, relative or absolute, with no `.` / `..` / empty segment. */
@@ -67,18 +78,19 @@ const REQUIRED: Record<ManageAction, readonly ("instrument" | "score" | "style" 
   getInstrument: ["instrument"],
   checkScore: ["score"],
   renderScore: ["score"],
+  analyzeSound: ["score"],
   composeScore: ["style", "lyrics"],
 };
 
 export const MANAGE_DESCRIPTION =
-  "Write and render jingles and songs (short music, played or sung, with sound effects) plus a timing map an animation can sync to. Start with action getGuide, then getSchema; write a score; checkScore and fix every error; then renderScore. A long score can be written to a .json file and passed as `path` instead of `score`. Only when the user asks for a song composed by YuE2: composeScore writes a melody and chords for lyrics, and the score it saves is rendered with renderScore.";
+  "Write and render jingles and songs (short music, played or sung, with sound effects) plus a timing map an animation can sync to. Start with action getGuide, then getSchema; write a score; checkScore and fix every error; then renderScore. A long score can be written to a .json file and passed as `path` instead of `score`. Only when the user asks for a song composed by YuE2: composeScore writes a melody and chords for lyrics, and the score it saves is rendered with renderScore. To study or compare sounds with numbers instead of ears, analyzeSound renders a score and measures a time window of it (level, spectrum, energy bands, harmonics, envelope).";
 
 export const ManageInputSchema = z
   .object({
     action: z
       .enum(MANAGE_ACTIONS)
       .describe(
-        "What to do. The loop: getGuide (how to write a jingle) → getSchema (the exact format) → write a score → checkScore → fix every error → renderScore. listInstruments / getInstrument show the sounds. composeScore has YuE2 (an AI composer) write a melody and chords for lyrics, only when the user asks for that.",
+        "What to do. The loop: getGuide (how to write a jingle) → getSchema (the exact format) → write a score → checkScore → fix every error → renderScore. listInstruments / getInstrument show the sounds. analyzeSound measures a rendered window (to compare two versions of a sound, give both the same notes, seed and window). composeScore has YuE2 (an AI composer) write a melody and chords for lyrics, only when the user asks for that.",
       ),
     part: z
       .enum(SCHEMA_PARTS)
@@ -135,6 +147,25 @@ export const ManageInputSchema = z
       .describe(
         "renderScore: true to get the whole timing map back (every beat, note and lyric syllable). By default only its summary comes back — tempo, duration, cues, audibleUntil, note counts — which is enough to check that cues land where intended.",
       ),
+    windowStart: z
+      .number()
+      .min(0)
+      .optional()
+      .describe(
+        "analyzeSound: start of the analyzed window, seconds from the start of the audio (default 0). Start a little before a hit's onset to measure its rise.",
+      ),
+    windowEnd: z
+      .number()
+      .positive()
+      .optional()
+      .describe(
+        `analyzeSound: end of the window, seconds (default: the end of the audio, at most ${MAX_ANALYSIS_SECONDS} s after the start; an end past the audio is clamped, and the answer says the window used). At most ${MAX_ANALYSIS_SECONDS} s.`,
+      ),
+    fundamentalHz: z
+      .number()
+      .positive()
+      .optional()
+      .describe("analyzeSound: the sound's fundamental in Hz; adds the levels of its first eight harmonics relative to the first (e.g. 55 for A1)."),
     style: z
       .string()
       .min(1)
@@ -424,6 +455,36 @@ async function renderAction(input: ManageInput, options: ManageOptions): Promise
   return waitMs === undefined ? renderNow(job, options) : deferredRenderAction(job, waitMs);
 }
 
+/**
+ * analyzeSound: renders the score (nothing is written or shown) and measures a window of the final
+ * PCM. One-note scores with `master.reverb` "none" isolate an instrument.
+ */
+async function analyzeAction(input: ManageInput, options: ManageOptions): Promise<ManageResult> {
+  const source = await scoreOf(input, options);
+  if (!source.ok) return source.result;
+  const check = checkScore(source.score);
+  if (!check.ok) return { text: json({ ok: false, errors: check.errors }), isError: true };
+  const score = parseScore(source.score);
+  const missing = missingSinger(score);
+  if (missing !== undefined) return missing;
+  const range = {
+    ...(input.windowStart === undefined ? {} : { start: input.windowStart }),
+    ...(input.windowEnd === undefined ? {} : { end: input.windowEnd }),
+  };
+  try {
+    checkAnalyzeOptions({ ...range, ...(input.fundamentalHz === undefined ? {} : { fundamentalHz: input.fundamentalHz }) });
+    const analysis = await analyzeSound(score, {
+      ...range,
+      ...(input.fundamentalHz === undefined ? {} : { fundamentalHz: input.fundamentalHz }),
+      samples: await loadSamples(score),
+    });
+    return { text: compact({ ok: true, ...analysis, warnings: check.warnings }), isError: false };
+  } catch (error) {
+    if (error instanceof AnalysisRangeError || error instanceof PcmInputError || isSetupError(error)) return { text: error.message, isError: true };
+    throw error;
+  }
+}
+
 /** A render that is done: its files in `outDir` (MCP), and the audio a player embeds (also written to the job's slot). */
 interface Rendered {
   result: RenderResult;
@@ -572,6 +633,8 @@ export async function manage(input: ManageInput, options: ManageOptions = {}): P
     }
     case "renderScore":
       return renderAction(input, options);
+    case "analyzeSound":
+      return analyzeAction(input, options);
     case "composeScore":
       return composeAction(input, options, withSinger);
   }

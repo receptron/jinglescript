@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/jinglescript-1.json",
+  "format": "jinglescript/1",
+  "title": "Plucked keys: detuned resonances and a 4 ms hammer burst",
+  "tempo": 100,
+  "seed": 7,
+  "master": {
+    "reverb": "none"
+  },
+  "length": {
+    "seconds": 6
+  },
+  "instruments": {
+    "keys": {
+      "blocks": [
+        {
+          "modes": [
+            {
+              "ratio": 1,
+              "level": 1,
+              "decay": 2.5
+            },
+            {
+              "ratio": 1.004,
+              "level": 0.7,
+              "decay": 2
+            },
+            {
+              "ratio": 2,
+              "level": 0.3,
+              "decay": 1.2
+            },
+            {
+              "ratio": 3.01,
+              "level": 0.12,
+              "decay": 0.7
+            }
+          ]
+        },
+        {
+          "noise": "white",
+          "burst": 0.004,
+          "level": 0.35,
+          "filter": {
+            "type": "bandpass",
+            "cutoff": 3000,
+            "q": 1.2
+          }
+        }
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "instrument": "keys",
+      "notes": [
+        {
+          "at": 0,
+          "pitch": "C4",
+          "vel": 0.8
+        },
+        {
+          "at": 1,
+          "pitch": "C4",
+          "vel": 0.8
+        },
+        {
+          "at": 2,
+          "pitch": "C4",
+          "vel": 0.8
+        },
+        {
+          "at": 3,
+          "pitch": "C4",
+          "vel": 0.8
+        }
+      ]
+    }
+  ]
+}

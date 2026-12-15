@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/jinglescript-1.json",
+  "format": "jinglescript/1",
+  "title": "Kick component alone: ring",
+  "tempo": 100,
+  "seed": 7,
+  "master": {
+    "reverb": "none"
+  },
+  "length": {
+    "seconds": 4.2
+  },
+  "instruments": {
+    "ring": {
+      "description": "Kick ring: a short, higher tone that gives the body a pitch.",
+      "blocks": [
+        {
+          "osc": "sine",
+          "ratio": 3.5,
+          "env": {
+            "attack": 0.002,
+            "decay": 0.1
+          }
+        }
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "instrument": "ring",
+      "name": "ring",
+      "notes": [
+        {
+          "pitch": "A1",
+          "at": 0,
+          "vel": 0.9
+        },
+        {
+          "pitch": "A1",
+          "at": 1,
+          "vel": 0.9
+        },
+        {
+          "pitch": "A1",
+          "at": 2,
+          "vel": 0.9
+        },
+        {
+          "pitch": "A1",
+          "at": 3,
+          "vel": 0.9
+        }
+      ]
+    }
+  ]
+}

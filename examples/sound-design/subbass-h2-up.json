@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/jinglescript-1.json",
+  "format": "jinglescript/1",
+  "title": "Sub-bass with the second harmonic raised from 0.1 to 0.35",
+  "tempo": 100,
+  "seed": 7,
+  "master": {
+    "reverb": "none"
+  },
+  "length": {
+    "seconds": 4.5
+  },
+  "instruments": {
+    "sub": {
+      "blocks": [
+        {
+          "osc": "sine",
+          "level": 1
+        },
+        {
+          "osc": "sine",
+          "ratio": 2,
+          "level": 0.35
+        },
+        {
+          "osc": "sine",
+          "ratio": 3,
+          "level": 0.05
+        },
+        {
+          "env": {
+            "attack": 0.01,
+            "decay": 0.1,
+            "sustain": 0.9,
+            "release": 0.15
+          }
+        }
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "instrument": "sub",
+      "notes": [
+        {
+          "vel": 0.9,
+          "at": 0,
+          "pitch": "A1",
+          "len": 1.5
+        },
+        {
+          "vel": 0.9,
+          "at": 2,
+          "pitch": "E2",
+          "len": 1.5
+        }
+      ]
+    }
+  ]
+}

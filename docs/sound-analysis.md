@@ -33,16 +33,21 @@ clamped, and the report says the window it used (`window`, `sampleRate`, `stage`
 - Spectrum: Welch average of periodic Hann-windowed FFTs of 4096 samples (fewer in a short
   window, down to 256; below that there is no spectrum), 50 % overlap, plus one segment aligned to
   the end when the last does not reach it. Each channel is transformed alone and the **powers** are
-  averaged, so opposite-polarity channels do not cancel. Bin powers add up to the window's mean
-  square, which is how band levels are derived.
+  averaged, so opposite-polarity channels do not cancel. Bin powers add up to the Hann-weighted
+  mean square of the segments (close to, not exactly, the window's mean square); band fractions
+  come from them and band levels are placed on the window's plain mean square.
 - A kick's 55 Hz fundamental needs bins at most 27 Hz wide, so a 30 ms window (FFT size 1024,
   46.9 Hz bins) reports `harmonics: null` with the reason; use a longer window for harmonics.
 - Rise and decay are read at frame centres with linear interpolation, so they are good to about
   one frame (5 ms). A window that starts inside the attack has no rise (start slightly before the
   onset). A decay still above −20 dB at the window's end is `null`, with how far down it got.
-- Rounding: Hz and dB to 0.1, fractions to 0.000001, seconds to 0.0001.
+- Rounding: Hz and dB to 0.1, fractions to 0.000001, seconds to 0.0001 (the reported window's times
+  to 0.000001, so a one-sample window never reads as 0 s).
 - Ranges are rejected before rendering: negative or non-finite times, an end not after the start,
-  a window over 30 s, a start past the end of the audio, a non-positive `fundamentalHz`.
+  a window over 30 s, a non-positive `fundamentalHz`. A start past the end of the audio can only be
+  known once the audio exists, so it is rejected after rendering. `analyzePcm` and `analyzeRendered`
+  also reject PCM that is not one or two equal-length, non-empty `Float32Array`s of finite samples,
+  and a sample rate that is not an integer from 8000 to 192000 Hz.
 
 ## Comparing two versions
 

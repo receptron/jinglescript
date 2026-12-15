@@ -8,7 +8,9 @@
 //   window: the largest power of two that fits, at least MIN_FFT_SIZE), 50 % overlap, plus one more
 //   segment aligned to the end when the last one does not reach it. Each channel is transformed on
 //   its own and the POWERS are averaged, so opposite-polarity channels do not cancel. A bin's power
-//   is scaled so that the bins add up to the window's mean square.
+//   is scaled so that the bins add up to the Hann-weighted mean square of the segments (samples
+//   weighted by the squared window), close to but not exactly the window's plain mean square; band
+//   fractions come from these bins, band levels are placed on the plain mean square.
 // - Rounding: Hz to 0.1, dB to 0.1, fractions to 0.000001, seconds to 0.0001.
 import { fft } from "./fft.ts";
 import { integratedLoudness, truePeak } from "./loudness.ts";
@@ -159,7 +161,7 @@ export function fftSizeFor(length: number): number | undefined {
 }
 
 interface Spectrum {
-  /** One-sided power per bin 0…size/2, summing to the (Hann-weighted) mean square of the window. */
+  /** One-sided power per bin 0…size/2, summing to the Hann-weighted mean square of the segments (see the header). */
   power: Float64Array;
   fftSize: number;
   hop: number;
@@ -356,8 +358,42 @@ function envelopeReport(channels: readonly Float32Array[], sampleRate: number, n
 
 // ---- The report -------------------------------------------------------------------------------
 
-/** Analyzes equal-length channels of PCM (one or two) at `sampleRate`. */
+/** PCM, a sample rate or an option that cannot be analyzed. */
+export class PcmInputError extends Error {
+  override readonly name = "PcmInputError";
+}
+
+/** Sensible PCM sample rates; far below this a frame can round to zero samples. */
+export const MIN_SAMPLE_RATE = 8000;
+export const MAX_SAMPLE_RATE = 192000;
+
+/** Throws PcmInputError unless `channels` is one or two equal-length, non-empty Float32Arrays of finite samples at an integer `sampleRate` of 8000–192000 Hz. */
+export function validatePcm(channels: readonly Float32Array[], sampleRate: number): void {
+  if (typeof sampleRate !== "number" || !Number.isInteger(sampleRate) || sampleRate < MIN_SAMPLE_RATE || sampleRate > MAX_SAMPLE_RATE) {
+    throw new PcmInputError(`sampleRate must be an integer number of Hz from ${MIN_SAMPLE_RATE} to ${MAX_SAMPLE_RATE} (got ${String(sampleRate)}).`);
+  }
+  const raw: unknown = channels;
+  if (!Array.isArray(raw)) throw new PcmInputError(`PCM must be an array of 1 or 2 channels (got ${typeof raw}).`);
+  if (raw.length !== 1 && raw.length !== 2) throw new PcmInputError(`PCM must be an array of 1 or 2 channels (got ${raw.length} channels).`);
+  const length = channels[0]?.length ?? 0;
+  channels.forEach((channel, c) => {
+    if (!(channel instanceof Float32Array)) throw new PcmInputError(`Channel ${c} must be a Float32Array.`);
+    if (channel.length !== length)
+      throw new PcmInputError(`Channels must have equal lengths (channel 0 has ${length} samples, channel ${c} has ${channel.length}).`);
+    for (let i = 0; i < channel.length; i++) {
+      if (!Number.isFinite(channel[i])) throw new PcmInputError(`Channel ${c} sample ${i} is not finite (${channel[i]}).`);
+    }
+  });
+  if (length === 0) throw new PcmInputError("PCM holds no samples.");
+}
+
+/** Analyzes equal-length channels of PCM (one or two) at `sampleRate`; throws PcmInputError for malformed input. */
 export function analyzePcm(channels: readonly Float32Array[], sampleRate: number, options: PcmAnalysisOptions = {}): PcmAnalysis {
+  validatePcm(channels, sampleRate);
+  const fundamentalHz = options.fundamentalHz;
+  if (fundamentalHz !== undefined && !(typeof fundamentalHz === "number" && Number.isFinite(fundamentalHz) && fundamentalHz > 0)) {
+    throw new PcmInputError(`fundamentalHz must be a positive frequency in Hz (got ${String(fundamentalHz)}).`);
+  }
   const notes: Record<string, string> = {};
   const length = channels[0]?.length ?? 0;
   const level = levelReport(channels, sampleRate, notes);

@@ -27,6 +27,7 @@ import {
   type PlayerData,
   type Presentation,
 } from "./player.ts";
+import { PcmInputError } from "./dsp/analysis.ts";
 import { AnalysisRangeError, analyzeSound, checkAnalyzeOptions, MAX_ANALYSIS_SECONDS } from "./analyze.ts";
 import { render, type RenderProgress, type RenderResult } from "./render.ts";
 import "./render-pool.ts";
@@ -479,7 +480,7 @@ async function analyzeAction(input: ManageInput, options: ManageOptions): Promis
     });
     return { text: compact({ ok: true, ...analysis, warnings: check.warnings }), isError: false };
   } catch (error) {
-    if (error instanceof AnalysisRangeError || isSetupError(error)) return { text: error.message, isError: true };
+    if (error instanceof AnalysisRangeError || error instanceof PcmInputError || isSetupError(error)) return { text: error.message, isError: true };
     throw error;
   }
 }

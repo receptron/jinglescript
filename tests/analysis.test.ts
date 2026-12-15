@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { analyzeRendered, AnalysisRangeError } from "../src/analyze.ts";
-import { analyzePcm, FFT_SIZE } from "../src/dsp/analysis.ts";
+import { analyzePcm, FFT_SIZE, PcmInputError } from "../src/dsp/analysis.ts";
 
 const RATE = 48000;
 const BIN = RATE / FFT_SIZE;
@@ -158,5 +158,45 @@ describe("analyzeRendered windows", () => {
     expect(() => analyzeRendered(audio, RATE, { end: Number.NaN })).toThrow(/finite/);
     expect(() => analyzeRendered(audio, RATE, { start: 0, end: 31 })).toThrow(/at most 30 s/);
     expect(() => analyzeRendered(audio, RATE, { fundamentalHz: 0 })).toThrow(/positive frequency/);
+  });
+});
+
+describe("PCM validation", () => {
+  const ok = () => signal(0.5, sine(440, 0.5));
+  const both = [analyzePcm, analyzeRendered] as const;
+
+  it.each(both)("rejects malformed channels", (analyze) => {
+    expect(() => analyze([], RATE)).toThrow(PcmInputError);
+    expect(() => analyze([ok(), ok(), ok()], RATE)).toThrow(/1 or 2 channels/);
+    expect(() => analyze([ok(), signal(0.4, sine(440, 0.5))], RATE)).toThrow(/equal lengths/);
+    expect(() => analyze([new Float32Array(0)], RATE)).toThrow(/no samples/);
+    expect(() => analyze([Array.from(ok()) as unknown as Float32Array], RATE)).toThrow(/Float32Array/);
+    expect(() => analyze(null as unknown as Float32Array[], RATE)).toThrow(PcmInputError);
+  });
+
+  it.each(both)("rejects invalid sample rates", (analyze) => {
+    for (const rate of [0, -48000, 7999, 192001, 44100.5, Number.NaN, Number.POSITIVE_INFINITY, "48000" as unknown as number]) {
+      expect(() => analyze([ok()], rate)).toThrow(/sampleRate/);
+    }
+  });
+
+  it.each(both)("rejects nonfinite samples", (analyze) => {
+    for (const bad of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+      const channel = ok();
+      channel[100] = bad;
+      expect(() => analyze([ok(), channel], RATE)).toThrow(/not finite/);
+    }
+  });
+
+  it("rejects an invalid fundamentalHz in analyzePcm", () => {
+    for (const hz of [0, -55, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(() => analyzePcm([ok()], RATE, { fundamentalHz: hz })).toThrow(/fundamentalHz/);
+    }
+  });
+
+  it("keeps a one-sample window at a non-zero duration", () => {
+    const r = analyzeRendered([signal(1, sine(440, 0.5))], RATE, { start: 0.5, end: 0.5 + 1 / RATE + 1e-9 });
+    expect(r.window.samples).toBe(1);
+    expect(r.window.seconds).toBeGreaterThan(0);
   });
 });

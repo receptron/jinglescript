@@ -1,8 +1,9 @@
 // analyzeSound: renders a score and measures a window of the finished PCM (src/dsp/analysis.ts). The
 // report is not part of the timing map and the render is the same one renderScore makes. To study one
 // instrument, analyze a one-note score with `master.reverb` "none" (and, to keep its level as the
-// engine made it, `master.limiter` false).
-import { analyzePcm, type PcmAnalysis } from "./dsp/analysis.ts";
+// engine made it, `master.limiter` false: that only stops the peak limiting; the loudness is still
+// normalised, with the true peak capping the gain).
+import { analyzePcm, validatePcm, type PcmAnalysis } from "./dsp/analysis.ts";
 import { render, type RenderOptions } from "./render.ts";
 import type { Score } from "./score.ts";
 
@@ -54,7 +55,7 @@ export function checkAnalyzeOptions(options: AnalyzeOptions): void {
   }
 }
 
-/** The sample range of a window on audio of `length` samples; the end is clamped to the audio, a start beyond it is an error. */
+/** The sample range of a window on audio of `length` samples; the end is clamped to the audio, a start beyond it is an error (known only once the audio exists, so analyzeSound reports it after rendering). */
 function sampleRange(options: AnalyzeOptions, length: number, sampleRate: number): { from: number; to: number } {
   const startSeconds = options.start ?? 0;
   const audioSeconds = length / sampleRate;
@@ -65,8 +66,12 @@ function sampleRange(options: AnalyzeOptions, length: number, sampleRate: number
   return { from: Math.round(startSeconds * sampleRate), to: Math.min(length, Math.round(endSeconds * sampleRate)) };
 }
 
+/** Window times to a microsecond, so a one-sample window keeps a non-zero duration. */
+const roundWindow = (seconds: number): number => Math.round(seconds * 1e6) / 1e6;
+
 /** Pure part of analyzeSound: measures a window of PCM that is already rendered. */
 export function analyzeRendered(audio: readonly Float32Array[], sampleRate: number, options: AnalyzeOptions = {}): SoundAnalysis {
+  validatePcm(audio, sampleRate);
   checkAnalyzeOptions(options);
   const { from, to } = sampleRange(options, audio[0]?.length ?? 0, sampleRate);
   if (to <= from) throw new AnalysisRangeError("The window holds no samples; give a longer start/end.");
@@ -74,9 +79,9 @@ export function analyzeRendered(audio: readonly Float32Array[], sampleRate: numb
   const analysis = analyzePcm(windowed, sampleRate, options.fundamentalHz === undefined ? {} : { fundamentalHz: options.fundamentalHz });
   return {
     window: {
-      startSeconds: Math.round((from / sampleRate) * 10000) / 10000,
-      endSeconds: Math.round((to / sampleRate) * 10000) / 10000,
-      seconds: Math.round(((to - from) / sampleRate) * 10000) / 10000,
+      startSeconds: roundWindow(from / sampleRate),
+      endSeconds: roundWindow(to / sampleRate),
+      seconds: roundWindow((to - from) / sampleRate),
       samples: to - from,
     },
     sampleRate,

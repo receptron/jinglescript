@@ -23,7 +23,11 @@ export function demoScore(name: InstrumentName): ScoreInput {
     const pitches = rangePitches(descriptor.range.low, descriptor.range.high);
     const notes = [
       ...pitches.map((pitch, k) => ({ at: at(k), pitch, ...(descriptor.sustained ? { len: 0.8 } : {}) })),
-      { at: at(pitches.length + 1), chord: "C", vel: 0.9, ...(descriptor.sustained ? { len: 3 } : {}) },
+      // The shakuhachi is a single-line flute whose range starts at D4, above the C chord's root:
+      // it ends on one held note (with its long-release variant) instead.
+      name === "shakuhachi"
+        ? { at: at(pitches.length + 1), pitch: "G4", vel: 0.9, len: 3, variant: "end" }
+        : { at: at(pitches.length + 1), chord: "C", vel: 0.9, ...(descriptor.sustained ? { len: 3 } : {}) },
     ];
     return {
       format: FORMAT,

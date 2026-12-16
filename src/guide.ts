@@ -86,7 +86,7 @@ lesson, **Sheet music**.
 Every instrument and its range is listed in the schema (\`tracks[].instrument\`) and by
 listInstruments() / \`jinglescript instruments\`. Rules of thumb:
 
-- **Struck and plucked** (marimba, xylophone, glockenspiel, vibraphone, musicbox, ukulele, clap) ring out on their own; \`len\` is ignored. **Sustained** (organ, piccolo, trumpet) hold each
+- **Struck and plucked** (marimba, xylophone, glockenspiel, vibraphone, musicbox, ukulele, shamisen, clap) ring out on their own; \`len\` is ignored. **Sustained** (organ, shakuhachi, piccolo, trumpet) hold each
   note until the track's next note unless you give \`len\` in beats.
 - **grandpiano** is the piano: a recorded grand (range A0–A7). Its samples download on first use
   (about 1.2 MB per note), so its first render needs the network.
@@ -102,6 +102,15 @@ listInstruments() / \`jinglescript instruments\`. Rules of thumb:
   use the track's \`pedal\` to let them ring. \`"variant"\` on a note can be "mellow" (rounder),
   "bright" (more bark) or "tremolo"; for a whole track, define
   \`"instruments": { "trem": { "base": "electricpiano", "variant": "tremolo" } }\` and use "trem".
+- **shakuhachi** is the Japanese bamboo flute (range D4–D6): breathy, with a scoop up into each note
+  and a vibrato that starts a fixed 0.85–1.7 s after the note begins (by variant; not a share of its length), so give long notes a \`len\`. \`"variant"\` on a note picks the
+  articulation: "mid" (the default), "open" (a slow, deep scoop for a first long note), "long"
+  (airy, vibrato after a fixed 1.3 s), "short" (plain), "burst" (a hard breath burst and a fast scoop,
+  for high notes) and "end" (a long release for a last note). A breath between phrases is not part of
+  it; build one from noise blocks (examples/tsukimachi.json).
+- **shamisen** is the Japanese three-string lute (range C3–C6): a dry pluck with the bachi's knock
+  and the sawari buzz; notes ring out. \`"variant"\` picks the register: "mid" (the default), "low"
+  (deep strings, strong sawari), "high" (bright and short) and "hit" (a hard final strike).
 - **musicbox** and **piccolo** sound an octave above the written pitch.
 - **piccolo** and **trumpet** sound synthetic; use them for a playful line, not for realism.
 - **clap** takes no pitch. Use \`repeat\` for claps on every beat. The default is a drum-machine

@@ -35,6 +35,8 @@ const GM: Record<InstrumentName, GmSound> = {
   electricpiano: { program: 4 },
   organ: { program: 16 },
   ukulele: { program: 24 },
+  shamisen: { program: 106 },
+  shakuhachi: { program: 77 },
   piccolo: { program: 72 },
   trumpet: { program: 56 },
   clap: { drum: 39 },

@@ -62,6 +62,8 @@ exports[`every shipped example > riser-reveal.json renders cleanly at the loudne
 
 exports[`every shipped example > tap-dance.json renders cleanly at the loudness target (or says why not) 1`] = `"05e28155bc5966e705bf8076249cb86b4a4b04539d81c0d773a68dbbb1751205"`;
 
+exports[`every shipped example > tsukimachi.json renders cleanly at the loudness target (or says why not) 1`] = `"a5c992bd4556ad0f4c3ecbcd4c60a166cc6778d4c73fcab555900e919ce7366e"`;
+
 exports[`every shipped example > ukulele-island-strum.json renders cleanly at the loudness target (or says why not) 1`] = `"250402f6998756bcc477e331a96b6badff9a0a927c164894c4a2afa4780f22aa"`;
 
 exports[`every shipped example > walk-in.json renders cleanly at the loudness target (or says why not) 1`] = `"1f98961a7082dbd55605cf3210614004a8a80b22faff7c4cc3c352129b086f01"`;

@@ -131,7 +131,9 @@ describe.each(INSTRUMENT_NAMES)("%s (quality checks without ears)", (name) => {
     },
   );
 
-  it.runIf(descriptor.pitched)("plays in tune (±10 cents; vibrato instruments average out)", () => {
+  // The shamisen's whole tone carries the sawari, a partial 1.007x the fundamental on purpose: its tuning
+  // is tested on the string alone in tests/shakuhachi-shamisen.test.ts.
+  it.runIf(descriptor.pitched && name !== "shamisen")("plays in tune (±10 cents; vibrato instruments average out)", () => {
     const pitches = rangeOf(name).filter((m) => m !== undefined);
     const checks = [pitches[Math.floor(pitches.length / 2)], pitches[pitches.length - 1]];
     for (const midi of checks) {

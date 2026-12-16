@@ -1,0 +1,458 @@
+{
+  "format": "jinglescript/1",
+  "title": "月待ち",
+  "tempo": 60,
+  "key": "D",
+  "length": {
+    "seconds": 36
+  },
+  "seed": 1108,
+  "cues": {
+    "shamisenEnters": {
+      "seconds": 10
+    },
+    "answer1": {
+      "seconds": 10
+    },
+    "answer2": {
+      "seconds": 19.2
+    },
+    "unison": {
+      "seconds": 23.2
+    },
+    "final": {
+      "seconds": 32.5
+    }
+  },
+  "master": {
+    "reverb": "hall",
+    "loudness": -16,
+    "fadeOut": 1,
+    "limiter": true
+  },
+  "instruments": {
+    "inhale": {
+      "description": "A breath taken in between phrases.",
+      "blocks": [
+        {
+          "noise": "pink",
+          "level": 0.8,
+          "filter": {
+            "type": "bandpass",
+            "cutoff": 750,
+            "q": 0.6
+          },
+          "env": {
+            "attack": 0.42,
+            "decay": 0.1,
+            "sustain": 0.7,
+            "release": 0.12
+          }
+        },
+        {
+          "noise": "white",
+          "level": 0.35,
+          "filter": {
+            "type": "bandpass",
+            "cutoff": 2600,
+            "q": 0.8
+          },
+          "env": {
+            "attack": 0.5,
+            "decay": 0.1,
+            "sustain": 0.6,
+            "release": 0.1
+          }
+        }
+      ]
+    },
+    "breathTail": {
+      "description": "Breath left over after the last note, closing like a sigh.",
+      "blocks": [
+        {
+          "noise": "white",
+          "level": 0.55,
+          "filter": {
+            "type": "bandpass",
+            "cutoff": 1700,
+            "q": 0.9,
+            "sweep": 1.2,
+            "sweepTime": 3
+          },
+          "env": {
+            "attack": 0.35,
+            "decay": 3.2
+          }
+        },
+        {
+          "noise": "pink",
+          "level": 0.7,
+          "filter": {
+            "type": "bandpass",
+            "cutoff": 800,
+            "q": 0.7
+          },
+          "env": {
+            "attack": 0.4,
+            "decay": 2.6
+          }
+        }
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "instrument": "inhale",
+      "name": "inhale",
+      "notes": [
+        {
+          "at": 0,
+          "len": 0.5,
+          "vel": 0.5
+        },
+        {
+          "at": 4.35,
+          "len": 0.55,
+          "vel": 0.55
+        },
+        {
+          "at": 12.6,
+          "len": 0.55,
+          "vel": 0.5
+        },
+        {
+          "at": 22.55,
+          "len": 0.5,
+          "vel": 0.6
+        }
+      ],
+      "pan": 0.4,
+      "gain": -7
+    },
+    {
+      "instrument": "shakuhachi",
+      "name": "shaku-open",
+      "notes": [
+        {
+          "at": 0.42,
+          "variant": "open",
+          "pitch": "D4",
+          "len": 3.8,
+          "vel": 0.62,
+          "detune": -6
+        }
+      ],
+      "pan": 0.4,
+      "gain": 2
+    },
+    {
+      "instrument": "shakuhachi",
+      "name": "shaku-mid",
+      "notes": [
+        {
+          "at": 5,
+          "variant": "mid",
+          "pitch": "G4",
+          "len": 1.6,
+          "vel": 0.7,
+          "detune": 4
+        },
+        {
+          "at": 21,
+          "variant": "mid",
+          "pitch": "Eb4",
+          "len": 1.4,
+          "vel": 0.55,
+          "detune": -8
+        },
+        {
+          "at": 23.2,
+          "variant": "mid",
+          "pitch": "G4",
+          "len": 1.6,
+          "vel": 0.74,
+          "detune": 3
+        },
+        {
+          "at": 25.7,
+          "variant": "mid",
+          "pitch": "Bb4",
+          "len": 1.6,
+          "vel": 0.8,
+          "detune": -4
+        },
+        {
+          "at": 29.2,
+          "variant": "mid",
+          "pitch": "Eb4",
+          "len": 1.2,
+          "vel": 0.62,
+          "detune": -9
+        }
+      ],
+      "pan": 0.4,
+      "gain": 2
+    },
+    {
+      "instrument": "shakuhachi",
+      "name": "shaku-short",
+      "notes": [
+        {
+          "at": 6.7,
+          "variant": "short",
+          "pitch": "A4",
+          "len": 0.7,
+          "vel": 0.66,
+          "detune": 6
+        },
+        {
+          "at": 14.9,
+          "variant": "short",
+          "pitch": "Bb4",
+          "len": 0.8,
+          "vel": 0.7,
+          "detune": -5
+        },
+        {
+          "at": 15.8,
+          "variant": "short",
+          "pitch": "A4",
+          "len": 1,
+          "vel": 0.62,
+          "detune": 3
+        },
+        {
+          "at": 24.9,
+          "variant": "short",
+          "pitch": "A4",
+          "len": 0.7,
+          "vel": 0.68,
+          "detune": 5
+        },
+        {
+          "at": 27.4,
+          "variant": "short",
+          "pitch": "A4",
+          "len": 0.7,
+          "vel": 0.62,
+          "detune": -2
+        },
+        {
+          "at": 28.2,
+          "variant": "short",
+          "pitch": "G4",
+          "len": 0.9,
+          "vel": 0.6,
+          "detune": 2
+        }
+      ],
+      "pan": 0.4,
+      "gain": 2
+    },
+    {
+      "instrument": "shakuhachi",
+      "name": "shaku-long",
+      "notes": [
+        {
+          "at": 7.6,
+          "variant": "long",
+          "pitch": "Bb4",
+          "len": 2,
+          "vel": 0.76,
+          "detune": -3
+        },
+        {
+          "at": 17,
+          "variant": "long",
+          "pitch": "G4",
+          "len": 1.8,
+          "vel": 0.7,
+          "detune": 2
+        }
+      ],
+      "pan": 0.4,
+      "gain": 2
+    },
+    {
+      "instrument": "shakuhachi",
+      "name": "shaku-burst",
+      "notes": [
+        {
+          "at": 13.3,
+          "variant": "burst",
+          "pitch": "D5",
+          "len": 1.4,
+          "vel": 0.82
+        }
+      ],
+      "pan": 0.4,
+      "gain": 1
+    },
+    {
+      "instrument": "shakuhachi",
+      "name": "shaku-end",
+      "notes": [
+        {
+          "at": 30.6,
+          "variant": "end",
+          "pitch": "D4",
+          "len": 1.8,
+          "vel": 0.64,
+          "detune": -5
+        }
+      ],
+      "pan": 0.4,
+      "gain": 2
+    },
+    {
+      "instrument": "breathTail",
+      "name": "breath-tail",
+      "notes": [
+        {
+          "at": 32.35,
+          "vel": 0.8
+        }
+      ],
+      "pan": 0.4,
+      "gain": -3
+    },
+    {
+      "instrument": "shamisen",
+      "name": "shamisen-low",
+      "notes": [
+        {
+          "at": "answer1",
+          "variant": "low",
+          "pitch": "A3",
+          "vel": 0.72,
+          "detune": 2,
+          "humanize": 10
+        },
+        {
+          "at": "answer1+0.6",
+          "variant": "low",
+          "pitch": "G3",
+          "vel": 0.66,
+          "detune": -3,
+          "humanize": 10
+        },
+        {
+          "at": "answer1+1.4",
+          "variant": "low",
+          "pitch": "Eb3",
+          "vel": 0.7,
+          "humanize": 10
+        },
+        {
+          "at": "answer1+2.2",
+          "variant": "low",
+          "pitch": "D3",
+          "vel": 0.9,
+          "humanize": 10
+        },
+        {
+          "at": "answer2+0.5",
+          "variant": "low",
+          "pitch": "A3",
+          "vel": 0.74,
+          "humanize": 10
+        },
+        {
+          "at": "answer2+1.0",
+          "variant": "low",
+          "pitch": "G3",
+          "vel": 0.68,
+          "detune": 4,
+          "humanize": 10
+        },
+        {
+          "at": 30.6,
+          "variant": "low",
+          "pitch": "D3",
+          "vel": 0.58
+        }
+      ],
+      "pan": 0.62,
+      "gain": -4
+    },
+    {
+      "instrument": "shamisen",
+      "name": "shamisen-mid",
+      "notes": [
+        {
+          "at": "answer2",
+          "variant": "mid",
+          "pitch": "D4",
+          "vel": 0.8,
+          "humanize": 10
+        },
+        {
+          "at": "unison+0.03",
+          "variant": "mid",
+          "pitch": "G4",
+          "vel": 0.7
+        },
+        {
+          "at": "unison+6.03",
+          "variant": "mid",
+          "pitch": "Eb4",
+          "vel": 0.6
+        },
+        {
+          "at": 30.63,
+          "variant": "mid",
+          "pitch": "D4",
+          "vel": 0.66
+        }
+      ],
+      "pan": 0.62,
+      "gain": -4
+    },
+    {
+      "instrument": "shamisen",
+      "name": "shamisen-high",
+      "notes": [
+        {
+          "at": "unison+1.73",
+          "variant": "high",
+          "pitch": "A4",
+          "vel": 0.62
+        },
+        {
+          "at": "unison+2.53",
+          "variant": "high",
+          "pitch": "Bb4",
+          "vel": 0.7
+        },
+        {
+          "at": "unison+4.23",
+          "variant": "high",
+          "pitch": "A4",
+          "vel": 0.58
+        },
+        {
+          "at": "unison+5.03",
+          "variant": "high",
+          "pitch": "G4",
+          "vel": 0.62
+        }
+      ],
+      "pan": 0.62,
+      "gain": -4
+    },
+    {
+      "instrument": "shamisen",
+      "name": "shamisen-hit",
+      "notes": [
+        {
+          "at": "final",
+          "variant": "hit",
+          "pitch": ["D3", "D4"],
+          "vel": 1
+        }
+      ],
+      "pan": 0.62,
+      "gain": -3
+    }
+  ]
+}

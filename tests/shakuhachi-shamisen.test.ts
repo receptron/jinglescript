@@ -125,7 +125,7 @@ describe("examples/tsukimachi.json", () => {
       "shaku-mid",
       "shaku-short",
       "shaku-long",
-      "shaku-murai",
+      "shaku-burst",
       "shaku-end",
       "breath-tail",
       "shamisen-low",
@@ -148,5 +148,54 @@ describe("examples/tsukimachi.json", () => {
     const { audio, sampleRate } = await render(score);
     expect(audio[0].every(Number.isFinite)).toBe(true);
     expect(audio[0].length / sampleRate).toBeCloseTo(36, 1);
+  });
+});
+
+// The shamisen's sawari is a partial at 1.007x the fundamental (12.1 cents sharp, kept as approved), and a
+// peak finder on the whole tone lands on it in the upper register. So the string's tuning is tested on
+// the string block alone, and the sawari is asserted on the whole tone.
+describe("shamisen tuning", () => {
+  /** Strongest frequency within ±60 cents of `f` over 0.25–0.75 s, in cents from it (windowed DFT). */
+  const strongest = (x: Float32Array, f: number, step: number): number => {
+    const a = Math.round(0.25 * RATE);
+    const b = a + Math.round(0.5 * RATE);
+    let best = 0;
+    let bestCents = 0;
+    for (let cents = -60; cents <= 60; cents += step) {
+      const g = f * 2 ** (cents / 1200);
+      let re = 0;
+      let im = 0;
+      for (let i = a; i < b; i++) {
+        const w = (0.5 - 0.5 * Math.cos((2 * Math.PI * (i - a)) / (b - a))) * (x[i] ?? 0);
+        re += w * Math.cos((2 * Math.PI * g * i) / RATE);
+        im += w * Math.sin((2 * Math.PI * g * i) / RATE);
+      }
+      if (Math.hypot(re, im) > best) {
+        best = Math.hypot(re, im);
+        bestCents = cents;
+      }
+    }
+    return bestCents;
+  };
+  const SAWARI_CENTS = 1200 * Math.log2(1.007);
+
+  const stringOnly = (variant: (typeof shamisenModule.VARIANTS)[number], midi: number): Float32Array => {
+    const block = shamisenModule.DEFINITIONS[variant].blocks.find((b) => "string" in b);
+    const { table, issues } = buildInstruments({ stringOnly: BlocksDefinitionSchema.parse({ blocks: [block] }) });
+    expect(issues).toEqual([]);
+    const instrument = table.get("stringOnly");
+    if (instrument === undefined) throw new Error("string-only instrument was not built");
+    return instrument.synthesize({ midi, frequency: midiToFrequency(midi), velocity: 0.8, hold: 1, variant: undefined, sampleRate: RATE, rng: createRng(7) });
+  };
+
+  it.each(shamisenModule.VARIANTS)("the string of %s plays in tune (±10 cents) from C3 to C6", (variant) => {
+    for (const midi of [48, 60, 72, 84]) {
+      expect(Math.abs(strongest(stringOnly(variant, midi), midiToFrequency(midi), 0.5))).toBeLessThanOrEqual(10);
+    }
+  });
+
+  it.each(shamisenModule.VARIANTS)("the whole C6 of %s peaks at the sawari, 1.007x (12.1 cents), within 1.5 cents", (variant) => {
+    const x = play("shamisen", "C6", variant);
+    expect(Math.abs(strongest(x, midiToFrequency(84), 0.25) - SAWARI_CENTS)).toBeLessThanOrEqual(1.5);
   });
 });

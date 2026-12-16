@@ -275,11 +275,11 @@
     },
     {
       "instrument": "shakuhachi",
-      "name": "shaku-murai",
+      "name": "shaku-burst",
       "notes": [
         {
           "at": 13.3,
-          "variant": "murai",
+          "variant": "burst",
           "pitch": "D5",
           "len": 1.4,
           "vel": 0.82

@@ -326,9 +326,9 @@ listInstruments() / `jinglescript instruments`. Rules of thumb:
   "bright" (more bark) or "tremolo"; for a whole track, define
   `"instruments": { "trem": { "base": "electricpiano", "variant": "tremolo" } }` and use "trem".
 - **shakuhachi** is the Japanese bamboo flute (range D4–D6): breathy, with a scoop up into each note
-  and a vibrato that comes in late, so give long notes a `len`. `"variant"` on a note picks the
+  and a vibrato that starts a fixed 0.85–1.7 s after the note begins (by variant; not a share of its length), so give long notes a `len`. `"variant"` on a note picks the
   articulation: "mid" (the default), "open" (a slow, deep scoop for a first long note), "long"
-  (airy, vibrato in the second half), "short" (plain), "murai" (a hard breath burst and a fast scoop,
+  (airy, vibrato after a fixed 1.3 s), "short" (plain), "burst" (a hard breath burst and a fast scoop,
   for high notes) and "end" (a long release for a last note). A breath between phrases is not part of
   it; build one from noise blocks (examples/tsukimachi.json).
 - **shamisen** is the Japanese three-string lute (range C3–C6): a dry pluck with the bachi's knock

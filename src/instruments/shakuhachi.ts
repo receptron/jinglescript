@@ -1,5 +1,5 @@
 // The shakuhachi, an end-blown bamboo flute: sine partials that swell in with the breath, band-passed
-// breath noise, a scoop up to the pitch and a late vibrato, written in the block vocabulary and
+// breath noise, a scoop up to the pitch and a vibrato that starts a fixed time in, written in the block vocabulary and
 // played by the block engine. Notes hold for `len`. The variants are the articulations of the
 // piece it was made for (Tsukimachi, examples/tsukimachi.json): they differ in how long the breath
 // takes to settle, how deep the scoop is and when the vibrato comes in.
@@ -7,7 +7,7 @@ import { blocksDescriptor, blocksInstrument } from "../custom/blocks-instrument.
 import { BlocksDefinitionSchema, type BlocksDefinitionInput } from "../custom/schema.ts";
 import type { Instrument, InstrumentDescriptor, SynthInput } from "./types.ts";
 
-export const VARIANTS = ["mid", "open", "long", "short", "murai", "end"] as const;
+export const VARIANTS = ["mid", "open", "long", "short", "burst", "end"] as const;
 export type ShakuhachiVariant = (typeof VARIANTS)[number];
 /** The variant a note without `variant` plays. */
 export const DEFAULT_VARIANT: ShakuhachiVariant = "mid";
@@ -40,7 +40,7 @@ export const DEFINITIONS: Record<ShakuhachiVariant, BlocksDefinitionInput> = {
       { lfo: "vibrato", rate: 4.6, depth: 24, delay: 1.7 },
     ],
   },
-  /** Long note, airy, vibrato in the second half only. */
+  /** Long note, airy, vibrato from a fixed 1.3 s after the start (not half the note). */
   long: {
     blocks: [
       { osc: "sine", level: 1, env: { attack: 0.18, decay: 0.25, sustain: 0.88, release: 0.4 } },
@@ -66,7 +66,7 @@ export const DEFINITIONS: Record<ShakuhachiVariant, BlocksDefinitionInput> = {
     ],
   },
   /** High D with a hard breath burst and a fast, wide scoop. */
-  murai: {
+  burst: {
     blocks: [
       { osc: "sine", level: 1, env: { attack: 0.05, decay: 0.25, sustain: 0.88, release: 0.4 } },
       { osc: "sine", ratio: 2, level: 0.7150000000000001, env: { attack: 0.1, decay: 0.3, sustain: 0.8, release: 0.4 } },
@@ -108,7 +108,7 @@ function variantInstrument(variant: ShakuhachiVariant): Instrument {
 const descriptor: InstrumentDescriptor = {
   ...blocksDescriptor(BlocksDefinitionSchema.parse(DEFINITIONS[DEFAULT_VARIANT])),
   description:
-    "Shakuhachi, the Japanese bamboo flute: breathy, with a scoop into each note and a late vibrato; notes hold for `len`. Variants: mid (default, a moderate breath), open (a slow, deep scoop for a first long note), long (airy, vibrato in the second half), short (a light, plain note), murai (a hard breath burst and a fast, wide scoop for high notes), end (a long release for the last note).",
+    "Shakuhachi, the Japanese bamboo flute: breathy, with a scoop into each note and a vibrato that starts a fixed time after the note begins (0.85-1.7 s, by variant, whatever the note length); notes hold for `len`. Variants: mid (default, a moderate breath), open (a slow, deep scoop for a first long note), long (airy, vibrato after a fixed 1.3 s), short (a light, plain note), burst (a hard breath burst and a fast, wide scoop for high notes), end (a long release for the last note).",
   range: { low: "D4", high: "D6" },
   variants: VARIANTS,
 };

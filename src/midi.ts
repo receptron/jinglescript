@@ -65,6 +65,7 @@ const GM: Record<InstrumentName, GmSound> = {
   coin: { marker: true },
   page: { marker: true },
   droplet: { marker: true },
+  golf: { marker: true },
   explosion: { marker: true },
   jump: { marker: true },
   powerup: { marker: true },

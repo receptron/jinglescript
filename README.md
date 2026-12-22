@@ -18,9 +18,9 @@ sound in a panel) or as JSON, and hear it rendered in the page (no server).
   `grandpiano` downloads the notes it plays (about 1.2 MB each) into `~/.cache/jinglescript`
   (`JINGLESCRIPT_CACHE` overrides it). The recorded sound effects (ding, glass, metal, punch, book,
   door, dice, cards, cloth, and the footstep surfaces) are CC0 recordings by
-  [Kenney](https://kenney.nl), and five more (applause, shutter, coin, page, droplet) were generated
+  [Kenney](https://kenney.nl), and six more (applause, shutter, coin, page, droplet, golf) were generated
   with Stability AI's Stable Audio 3 and released as CC0; all ship in the package (`samples/sfx/`,
-  2.0 MB; sources, prompts and licences in [samples/sfx/SOURCES.md](samples/sfx/SOURCES.md)). Everything else needs no samples and no
+  4.6 MB; sources, prompts and licences in [samples/sfx/SOURCES.md](samples/sfx/SOURCES.md)). Everything else needs no samples and no
   network. What you render is yours to use.
 - Deterministic: the same score and seed give bit-identical audio on every machine.
 - Cues are named moments (`"hit": { "seconds": 1.5 }`); notes are placed on them, and the timing map
@@ -28,10 +28,10 @@ sound in a panel) or as JSON, and hear it rendered in the page (no server).
 
 **Status: early (0.x).** Fifteen instruments (marimba, xylophone, glockenspiel, vibraphone, music
 box, piano, grandpiano (sampled), electricpiano (modelled tines and pickups), organ, ukulele,
-shamisen and shakuhachi (block-built, Japanese), piccolo and trumpet — both synthetic-sounding — and clap) and twenty-five sound effects: eleven synthesized (clock, footsteps, heels, tapdance,
+shamisen and shakuhachi (block-built, Japanese), piccolo and trumpet — both synthetic-sounding — and clap) and twenty-six sound effects: eleven synthesized (clock, footsteps, heels, tapdance,
 knock, pistol, laser, whoosh, riser, impact, pop), nine recorded (ding, glass, metal, punch, book,
-door, dice, cards, cloth) and five generated with Stable Audio 3 (applause, shutter, coin, page,
-droplet), plus recorded surfaces for footsteps.
+door, dice, cards, cloth) and six generated with Stable Audio 3 (applause, shutter, coin, page,
+droplet, golf), plus recorded surfaces for footsteps.
 Chords by name (`"chord": "G7"`) and tab-style strums (`"strum": "D-DU-UDU"`). An MCP server and a
 GUI Chat Protocol plugin with a player view. Custom instruments are planned.
 
@@ -375,6 +375,7 @@ is the start of the sound, so an animation frame on it lines up.
 | coin | — | generated: a coin dropped on a table, a clink and a short rattle |
 | page | — | generated: one page turned slowly; softer and longer than book's "flip" |
 | droplet | — | generated: one water drop into still water, a "plop" |
+| golf | driver, iron, pitch, bunker, putter, cup | generated: golf shots (each starts on the hit) and the ball dropping into the cup (about 3 s) |
 | explosion | small, large | game blast with shockwave and rumbling tail (~1.3 s / ~2.6 s) |
 | jump | arcade, soft | rising pitch sweep for leaps and springs; optional `pitch` (default C4), `len` (default 0.22 s) |
 | powerup | chime, arcade | rising four-step arpeggio for pickups and level-ups; optional `pitch` (default C5), `len` (default 0.55 s) |

@@ -30,6 +30,8 @@ exports[`every shipped example > custom-zap.json renders cleanly at the loudness
 
 exports[`every shipped example > electric-piano-chords.json renders cleanly at the loudness target (or says why not) 1`] = `"751508a59977edf4f055deb69835a7b751ea65263fecdb75b138636636d4366e"`;
 
+exports[`every shipped example > golf-hole.json renders cleanly at the loudness target (or says why not) 1`] = `"87a0f60e8e1dc36d82fbeb128de9676768695c080eb14ad39174e5bdfcd32f94"`;
+
 exports[`every shipped example > hatena-marumo-a.json renders cleanly at the loudness target (or says why not) 1`] = `"c8affcc9071f9b2e70309dc85b39435bd12d20192e077788b090491d88284bcf"`;
 
 exports[`every shipped example > hatena-marumo-b.json renders cleanly at the loudness target (or says why not) 1`] = `"86e98efc9e5e5b855f92ce2377d77b4d87dcb2928e8555ede9a4edcbffdd8adc"`;

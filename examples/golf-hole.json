@@ -1,0 +1,29 @@
+{
+  "$schema": "../schema/jinglescript-1.json",
+  "format": "jinglescript/1",
+  "title": "One hole of golf: tee shot, iron, bunker, pitch, putt, in the cup",
+  "tempo": 120,
+  "length": { "seconds": 17 },
+  "cues": {
+    "tee": { "seconds": 0.5 },
+    "fairway": { "seconds": 2.5 },
+    "bunker": { "seconds": 5.5 },
+    "pitch": { "seconds": 8 },
+    "putt": { "seconds": 10.5 },
+    "cup": { "seconds": 12.5 }
+  },
+  "tracks": [
+    {
+      "instrument": "golf",
+      "reverb": false,
+      "notes": [
+        { "at": "tee", "variant": "driver" },
+        { "at": "fairway", "variant": "iron", "vel": 0.9 },
+        { "at": "bunker", "variant": "bunker", "vel": 0.9 },
+        { "at": "pitch", "variant": "pitch", "vel": 0.7 },
+        { "at": "putt", "variant": "putter", "vel": 0.6 },
+        { "at": "cup", "variant": "cup", "vel": 0.8 }
+      ]
+    }
+  ]
+}

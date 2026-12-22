@@ -467,6 +467,14 @@ generated with Stable Audio 3 (below).
   `GENERATED_SOURCE`. The licence also asks its licensee not to use outputs to build or improve a
   foundational generative AI model; the CC0 waiver says nothing about that term, and the
   mulmocast-media notes say so.
+- Golf (added 2026-12-21): `golf` with variants `driver`, `iron`, `pitch`, `bunker`, `putter`, `cup`,
+  two or three takes each (17 files, 2.5 MB; the package's `samples/sfx/` is now 4.6 MB). The user picked them from 152 candidates over four
+  rounds of review pages (`out/golf-sfx/`), asking twice for a driver that sounds more like the
+  ball being hit and more metallic. Two things the import learned from them, both set per take in
+  the catalog: `seconds` keeps only the part that was auditioned (the candidates were trimmed at
+  −30 dB for listening, and the generated takes ring on below that for up to 2 s), and `onset`
+  raises the onset threshold for a take with a quiet lead-in (the bunker takes have about 0.75 s
+  of air at −25 dB before the hit; they now start on it).
 - A variant with several takes plays one chosen by the note's seeded stream. Every recording is
   balanced like the other impulse-like effects (peaks like a C5 marimba note at full velocity).
 - Some recordings swell in rather than start on a hit: `door` creak, `cards` fan and place
@@ -1705,3 +1713,18 @@ Decided:
   breath burst; it was `murai` in the approved score) was renamed before release; `out/` is
   untouched and the render is still bit-identical. MIDI export: GM programs 77 and 106. Not set: `synthetic` is false for both
   (the user approved the piece, not the realism). Not measured with the LLM evaluation.
+- 2026-12-21 — User: golf sound effects (ball into the cup, driver, iron, pitching, bunker; then a
+  putter). Generated with `stable-audio-3-small-sfx` (library at 77e0398, CPU, 8 steps, cached
+  weights): round 1, 8 seeds for five prompts (cup: 16, since 7 of them clipped); round 2, driver
+  and putter, two prompts each; round 3, three driver and two putter prompts plus
+  audio-to-audio variations of the picked putter; round 4, two "metallic" driver prompts plus
+  variations of the picked driver, listed by how long their 2–12 kHz band rings (35–207 ms; the
+  first picked driver: 22 ms). Screened without ears (clipped, cut off or near-silent takes
+  dropped: 48 of 200 generated). The user picked 17: cup s7/s14/s15, iron s3/s4/s5, pitch s2/s4/s7, bunker
+  s1/s3/s6, putter a-s3/c-s1, driver d-s5/f-s10/f-s11 (no variation was picked). Added as `golf`
+  (see [Recorded sound effects](#recorded-sound-effects)), the example `golf-hole.json`, and the
+  per-take `seconds` and `onset` in the catalog and `import-sfx.ts`. Measured: every take reaches
+  −30 dB of its peak within 3 ms and the quality checks without ears pass for all six variants.
+  The user then listened to the imported takes as shipped (mono, 48 kHz, cut to the auditioned
+  length; the bunker takes without their lead-in, `out/golf-sfx/imported/`) and approved them.
+  Both packages go to 1.10.0 in the same PR (the user asked for the bump with it).

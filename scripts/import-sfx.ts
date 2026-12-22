@@ -6,7 +6,8 @@
 // Each recording is decoded to mono at SFX_SAMPLE_RATE, high-passed at 20 Hz (some carry a slow
 // drift before the sound that would otherwise count as its onset), trimmed so it starts on its onset (the
 // timing map's `t` is where the sound is heard) and ends where it has died away, and normalized to
-// a −1 dBFS peak. The engine sets the playing level; this only makes good use of 16 bits.
+// a −1 dBFS peak. A take with `seconds` in the catalog keeps only that much from its onset, faded
+// out. The engine sets the playing level; this only makes good use of 16 bits.
 import { execFileSync } from "node:child_process";
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
@@ -19,13 +20,15 @@ const out = join(root, "samples", "sfx");
 const source = process.argv[2];
 if (source === undefined) throw new Error("Usage: node scripts/import-sfx.ts <path to mulmocast-media/soundeffects>");
 
-/** Where the sound starts: first sample above this share of the peak, less a little lead-in. */
+/** Where the sound starts: first sample above this share of the peak (a take may set its own `onset`), less a little lead-in. */
 const ONSET_THRESHOLD = 0.03;
 const LEAD_IN_SECONDS = 0.001;
 /** Where it has died away: last sample above this share of the peak (−60 dB), plus a little tail. */
 const END_THRESHOLD = 0.001;
 const TAIL_SECONDS = 0.02;
 const PEAK = 10 ** (-1 / 20);
+/** A take cut short by its `seconds` ends in a fade this long. */
+const CUT_FADE_SECONDS = 0.02;
 
 function decode(file: string): Float32Array {
   const raw = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-ac", "1", "-ar", String(SFX_SAMPLE_RATE), "-af", "highpass=f=20", "-f", "f32le", "-"], {
@@ -34,10 +37,18 @@ function decode(file: string): Float32Array {
   return new Float32Array(raw.buffer, raw.byteOffset, raw.byteLength / 4).slice();
 }
 
-function prepare(x: Float32Array): Float32Array {
+/** The first `seconds` of `x`, faded out linearly at the end; `x` itself when it is no longer than that. */
+function cut(x: Float32Array, seconds: number | undefined): Float32Array {
+  const length = seconds === undefined ? x.length : Math.round(seconds * SFX_SAMPLE_RATE);
+  if (length >= x.length) return x;
+  const fade = Math.min(length, Math.round(CUT_FADE_SECONDS * SFX_SAMPLE_RATE));
+  return x.slice(0, length).map((v, n) => (n < length - fade ? v : (v * (length - n)) / fade));
+}
+
+function prepare(x: Float32Array, onset = ONSET_THRESHOLD): Float32Array {
   const peak = x.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
   if (peak === 0) throw new Error("silent recording");
-  const first = x.findIndex((v) => Math.abs(v) >= ONSET_THRESHOLD * peak);
+  const first = x.findIndex((v) => Math.abs(v) >= onset * peak);
   let last = x.length - 1;
   while (last > first && Math.abs(x[last] ?? 0) < END_THRESHOLD * peak) last--;
   const start = Math.max(0, first - Math.round(LEAD_IN_SECONDS * SFX_SAMPLE_RATE));
@@ -48,7 +59,7 @@ function prepare(x: Float32Array): Float32Array {
 await mkdir(out, { recursive: true });
 const lines: string[] = [];
 for (const take of allTakes()) {
-  const x = prepare(decode(join(source, take.source)));
+  const x = cut(prepare(decode(join(source, take.source)), take.onset), take.seconds);
   await writeFile(join(out, `${take.file}.wav`), toWav([x], SFX_SAMPLE_RATE, 16));
   lines.push(`| \`${take.file}.wav\` | \`${take.source}\` | ${(x.length / SFX_SAMPLE_RATE).toFixed(2)} s |`);
   console.log(`${take.file}.wav  ${(x.length / SFX_SAMPLE_RATE).toFixed(2)} s`);

@@ -152,6 +152,7 @@ is the start of the sound, so an animation frame on it lines up.
 | coin | — | generated: a coin dropped on a table, a clink and a short rattle |
 | page | — | generated: one page turned slowly; softer and longer than book's "flip" |
 | droplet | — | generated: one water drop into still water, a "plop" |
+| golf | driver, iron, pitch, bunker, putter, cup | generated: golf shots (each starts on the hit) and the ball dropping into the cup (about 3 s) |
 | explosion | small, large | game blast with shockwave and rumbling tail (~1.3 s / ~2.6 s) |
 | jump | arcade, soft | rising pitch sweep for leaps and springs; optional \`pitch\` (default C4), \`len\` (default 0.22 s) |
 | powerup | chime, arcade | rising four-step arpeggio for pickups and level-ups; optional \`pitch\` (default C5), \`len\` (default 0.55 s) |

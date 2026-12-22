@@ -128,3 +128,8 @@ export const page = recordedEffect(
   GENERATED_SOURCE,
 );
 export const droplet = recordedEffect("droplet", `Water droplet ${GENERATED}: one drop falling into still water, a "plop", about 1.3 s.`, GENERATED_SOURCE);
+export const golf = recordedEffect(
+  "golf",
+  `Golf shots ${GENERATED}. Variants "driver" (default: a tee shot, one short hard crack, about 0.3 s), "iron" (a strike off the fairway), "pitch" (a soft wedge shot), "bunker" (a shot out of sand: a thump and the sand falling, about 1.5 s), "putter" (a quiet tap) and "cup" (the ball dropping into the cup and rattling, about 3 s). Each variant has two or three takes.`,
+  GENERATED_SOURCE,
+);

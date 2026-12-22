@@ -43,7 +43,7 @@ import { pistol } from "../sounds/pistol.ts";
 import { pop } from "../sounds/pop.ts";
 import { powerup } from "../sounds/powerup.ts";
 import { rain } from "../sounds/rain.ts";
-import { applause, book, cards, cloth, coin, dice, ding, door, droplet, glass, metal, page, punch, shutter } from "../sounds/recorded.ts";
+import { applause, book, cards, cloth, coin, dice, ding, door, droplet, glass, golf, metal, page, punch, shutter } from "../sounds/recorded.ts";
 import { riser } from "../sounds/riser.ts";
 import { screech } from "../sounds/screech.ts";
 import { siren } from "../sounds/siren.ts";
@@ -99,6 +99,7 @@ export const INSTRUMENT_NAMES = [
   "coin",
   "page",
   "droplet",
+  "golf",
   "explosion",
   "jump",
   "powerup",
@@ -173,6 +174,7 @@ export const INSTRUMENTS: Record<InstrumentName, Instrument> = {
   coin,
   page,
   droplet,
+  golf,
   explosion,
   jump,
   powerup,

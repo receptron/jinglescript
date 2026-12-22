@@ -10,13 +10,19 @@ export interface RecordedTake {
   file: string;
   /** Path in the CC0 collection (github.com/receptron/mulmocast-media, soundeffects/). */
   source: string;
+  /** Play only this many seconds from the onset (faded out at the end): the part that was picked by listening. */
+  seconds?: number;
+  /**
+   * Where the import takes the onset: the first sample at this share of the peak (default 0.03).
+   * Higher for a take with a quiet lead-in before its hit, so the hit lands on the note.
+   */
+  onset?: number;
 }
 
 /** Variant name → its takes; the first variant is the default. */
 export type RecordedVariants = Readonly<Record<string, readonly [RecordedTake, ...RecordedTake[]]>>;
 
-const take = (file: string, source: string): RecordedTake => ({ file, source });
-
+const take = (file: string, source: string, cut: { seconds?: number; onset?: number } = {}): RecordedTake => ({ file, source, ...cut });
 export const RECORDED_EFFECTS = {
   glass: { clink: [take("glass-clink", "kenney/impact-sounds/impactGlass_medium_001.ogg")] },
   ding: { ding: [take("bell-ding", "kenney/impact-sounds/impactBell_heavy_003.ogg")] },
@@ -48,6 +54,39 @@ export const RECORDED_EFFECTS = {
   coin: { drop: [take("coin-drop", "stable-audio-3/coin-drop-s1.wav")] },
   page: { turn: [take("page-turn", "stable-audio-3/page-turn-s1.wav")] },
   droplet: { drop: [take("water-drop", "stable-audio-3/water-drop-s4.wav")] },
+  // The generated takes ring on quietly (below −30 dB) after the hit; `seconds` keeps what was auditioned.
+  // The bunker takes have about 0.75 s of quiet air (−25 dB) before the club meets the sand; `onset` starts them on the hit.
+  golf: {
+    driver: [
+      take("golf-driver-1", "stable-audio-3/golf-driver-d-s5.wav", { seconds: 0.3 }),
+      take("golf-driver-2", "stable-audio-3/golf-driver-f-s10.wav", { seconds: 0.35 }),
+      take("golf-driver-3", "stable-audio-3/golf-driver-f-s11.wav", { seconds: 0.33 }),
+    ],
+    iron: [
+      take("golf-iron-1", "stable-audio-3/golf-iron-s3.wav", { seconds: 0.99 }),
+      take("golf-iron-2", "stable-audio-3/golf-iron-s4.wav"),
+      take("golf-iron-3", "stable-audio-3/golf-iron-s5.wav"),
+    ],
+    pitch: [
+      take("golf-pitch-1", "stable-audio-3/golf-pitch-s2.wav", { seconds: 0.28 }),
+      take("golf-pitch-2", "stable-audio-3/golf-pitch-s4.wav", { seconds: 1.57 }),
+      take("golf-pitch-3", "stable-audio-3/golf-pitch-s7.wav"),
+    ],
+    bunker: [
+      take("golf-bunker-1", "stable-audio-3/golf-bunker-s1.wav", { onset: 0.1 }),
+      take("golf-bunker-2", "stable-audio-3/golf-bunker-s3.wav", { onset: 0.1 }),
+      take("golf-bunker-3", "stable-audio-3/golf-bunker-s6.wav", { onset: 0.1 }),
+    ],
+    putter: [
+      take("golf-putter-1", "stable-audio-3/golf-putter-a-s3.wav", { seconds: 0.27 }),
+      take("golf-putter-2", "stable-audio-3/golf-putter-c-s1.wav", { seconds: 1.44 }),
+    ],
+    cup: [
+      take("golf-cup-1", "stable-audio-3/golf-cup-s7.wav"),
+      take("golf-cup-2", "stable-audio-3/golf-cup-s14.wav"),
+      take("golf-cup-3", "stable-audio-3/golf-cup-s15.wav"),
+    ],
+  },
   /** Recorded surfaces for `footsteps`, whose left/right steps are synthesized. */
   footsteps: {
     carpet: [take("footstep-carpet", "kenney/impact-sounds/footstep_carpet_003.ogg")],

@@ -354,6 +354,24 @@ left to the end.
   3. it renders cleanly (the quality checks under Instruments) and its loudness is on target.
   The score files the subagent wrote and the results table are kept in `out/eval/` (git-ignored);
   the pass rate is recorded in Progress whenever the format changes.
+- **It runs as a regression test** (2026-12-23): `yarn eval` (`eval/run.ts`) asks each model for
+  every request of every set — a plain model with no tools and no files, given the guide and the
+  schema as its system prompt and the request as its one message — scores the replies
+  (`eval/score.ts`, also behind `node eval/check.ts` for scores written some other way), gives a
+  reply that is not a valid score one repair round with the check's errors, and reports first-try
+  passes and passes after repair per model and set. Models are named `provider:model`, and each
+  provider is a command-line agent the user is signed in to, so a run is on their subscriptions
+  and uses no API key (user, 2026-12-23): `claude` (Claude Code, with no tools or settings and no
+  system prompt but ours), `codex` (Codex, read-only) and `antigravity` (`agy`, plan mode), each
+  in an empty folder. Codex and Antigravity keep their own agent system prompt and get the guide
+  and schema at the head of the message, so they are not quite the plain model an API would be.
+  The default models are the newest of each.
+  `eval/baseline.json` keeps the counts per model and request (`--save` writes it, merging the
+  models it ran); every run lists the requests whose first-try rate fell or rose against it. A
+  model's answers vary from run to run, so a drop is something to read, not a failed build:
+  `--repeat n` asks each request n times, and the command needs network and subscription quota, so it is
+  not part of `yarn test` or CI. Run it before and after a change to the format, the guide or the
+  schema, and `--save` once the change is accepted.
 - Format changes are judged by this pass rate. A change that makes the format nicer for people
   but lowers first-try validity for LLMs needs the user's approval.
 
@@ -909,7 +927,7 @@ Ask the user rather than deciding:
 2. The default sample rate (48 kHz to match video, or 44.1 kHz).
 3. Whether piccolo and trumpet should ship in v1 as "synthetic" or wait for M5.
 4. Whether M5/M6 are wanted at all.
-5. Which LLM(s) the evaluation should target besides a Claude subagent, if any.
+5. (Decided 2026-12-23: the newest model of Claude Code, Codex and Antigravity, through their CLIs on the user's subscriptions, not the APIs; Haiku stays in the baseline as the model that still misses.)
 6. Content ID: rendering is deterministic, so two creators rendering the same example get
    identical audio. If one registers it with YouTube Content ID, the other could get a claim.
    Should the README ask users not to register rendered output, and should examples be meant to
@@ -1728,3 +1746,25 @@ Decided:
   The user then listened to the imported takes as shipped (mono, 48 kHz, cut to the auditioned
   length; the bunker takes without their lead-in, `out/golf-sfx/imported/`) and approved them.
   Both packages go to 1.10.0 in the same PR (the user asked for the bump with it).
+- 2026-12-23 — User: make the LLM evaluation a regression test (first of the improvements proposed
+  that day). `yarn eval` (`eval/run.ts`, `eval/models.ts`, `eval/regression.ts`; scoring moved
+  from `eval/check.ts` to `eval/score.ts`, unchanged) and `eval/baseline.json`; see
+  [LLM authoring](#llm-authoring-and-evaluation). Baseline on 1.10.0 (guide 32,137 characters,
+  schema 51,444), all six sets (41 requests), each asked twice, first try (after one repair
+  round): Haiku 71/82 (73/82), Sonnet 80/82 (81/82). Nine of Haiku's eleven misses are one
+  mistake on four requests, both times each but one (`basic/progression`, `basic/news-switch-ja`
+  once, `instruments/organ-fanfare`, `effects/laser-three`, `custom/retro-zap-ja`): the notes are
+  at the asked seconds (`"at": { "seconds": 0.4 }`) and the score defines no cue for them. The
+  other two (a pitch on `impact`, a note below the music box's range) passed after the repair
+  round. Sonnet: an unknown field `variant` on a track (repaired), and a waltz with `len` 0.7
+  that is off the sheet-music grid.
+  The user then asked for the newest models, through the subscriptions' CLIs (Claude Code, Codex,
+  Antigravity) and not the APIs: the API callers written first were removed, and the defaults are
+  `claude:fable`, `codex:gpt-6.3-astra` and `antigravity:gemini-4-neon-high` (the newest Gemini by
+  `agy changelog`; not otherwise confirmed). Same 41 requests, twice each: all three 82/82 on the
+  first try. Ten of Antigravity's 164 calls were not reached at first (`agy` said the model was
+  not recognized, or "interrupted", or hung); such a call is now asked once more, is given up on
+  after five minutes, and is left out of the counts, and the five requests concerned were run
+  again and passed. So the newest models no longer tell a good guide from a weak one on these
+  requests: Haiku (71/82) is the model that does, and stays in the baseline for that. This
+  answers Open question 5 for now: the newest model of each of the three, and Haiku.

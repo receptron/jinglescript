@@ -1,0 +1,1043 @@
+{
+  "version": "1.10.0",
+  "date": "2026-12-23T18:30:40.752Z",
+  "guideChars": 32137,
+  "schemaChars": 51444,
+  "models": {
+    "claude:haiku": {
+      "basic/bouncy-opening": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/three-hops-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/logo-sting": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/tiktok-hook": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/cooking-outro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/punchline": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/news-switch-ja": {
+        "runs": 2,
+        "first": 1,
+        "repaired": 1
+      },
+      "basic/tech-intro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/progression": {
+        "runs": 2,
+        "first": 0,
+        "repaired": 0
+      },
+      "basic/ticking": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/glock-sting": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/xylophone-fail": {
+        "runs": 2,
+        "first": 1,
+        "repaired": 2
+      },
+      "instruments/vibes-corporate": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/musicbox-lullaby": {
+        "runs": 2,
+        "first": 1,
+        "repaired": 2
+      },
+      "instruments/piano-vlog": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/epiano-lofi": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/organ-fanfare": {
+        "runs": 2,
+        "first": 0,
+        "repaired": 0
+      },
+      "instruments/ukulele-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/brass-fanfare": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/clap-along": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/gaming-intro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/clock-chime": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/walk-in": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/laser-three": {
+        "runs": 2,
+        "first": 0,
+        "repaired": 0
+      },
+      "effects/tiktok-cut": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/reveal-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/western": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/soft-bell": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/retro-zap-ja": {
+        "runs": 2,
+        "first": 0,
+        "repaired": 0
+      },
+      "custom/layered-hit": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/name-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/tagline-en": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/two-lines-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/scale-g": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/birthday-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/dotted-quarter": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/triplets-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/waltz-am": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/row-boat": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/chords-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/twinkle-bass": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      }
+    },
+    "claude:sonnet": {
+      "basic/bouncy-opening": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/three-hops-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/logo-sting": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/tiktok-hook": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/cooking-outro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/punchline": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/news-switch-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/tech-intro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/progression": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/ticking": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/glock-sting": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/xylophone-fail": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/vibes-corporate": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/musicbox-lullaby": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/piano-vlog": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/epiano-lofi": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/organ-fanfare": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/ukulele-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/brass-fanfare": {
+        "runs": 2,
+        "first": 1,
+        "repaired": 2
+      },
+      "instruments/clap-along": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/gaming-intro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/clock-chime": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/walk-in": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/laser-three": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/tiktok-cut": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/reveal-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/western": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/soft-bell": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/retro-zap-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/layered-hit": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/name-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/tagline-en": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/two-lines-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/scale-g": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/birthday-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/dotted-quarter": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/triplets-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/waltz-am": {
+        "runs": 2,
+        "first": 1,
+        "repaired": 1
+      },
+      "notation/row-boat": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/chords-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/twinkle-bass": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      }
+    },
+    "claude:fable": {
+      "basic/bouncy-opening": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/three-hops-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/logo-sting": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/tiktok-hook": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/cooking-outro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/punchline": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/news-switch-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/tech-intro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/progression": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/ticking": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/glock-sting": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/xylophone-fail": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/vibes-corporate": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/musicbox-lullaby": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/piano-vlog": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/epiano-lofi": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/organ-fanfare": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/ukulele-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/brass-fanfare": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/clap-along": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/gaming-intro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/clock-chime": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/walk-in": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/laser-three": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/tiktok-cut": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/reveal-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/western": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/soft-bell": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/retro-zap-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/layered-hit": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/name-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/tagline-en": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/two-lines-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/scale-g": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/birthday-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/dotted-quarter": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/triplets-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/waltz-am": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/row-boat": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/chords-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/twinkle-bass": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      }
+    },
+    "codex:gpt-6.3-astra": {
+      "basic/bouncy-opening": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/three-hops-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/logo-sting": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/tiktok-hook": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/cooking-outro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/punchline": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/news-switch-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/tech-intro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/progression": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/ticking": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/glock-sting": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/xylophone-fail": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/vibes-corporate": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/musicbox-lullaby": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/piano-vlog": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/epiano-lofi": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/organ-fanfare": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/ukulele-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/brass-fanfare": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/clap-along": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/gaming-intro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/clock-chime": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/walk-in": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/laser-three": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/tiktok-cut": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/reveal-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/western": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/soft-bell": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/retro-zap-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/layered-hit": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/name-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/tagline-en": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/two-lines-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/scale-g": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/birthday-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/dotted-quarter": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/triplets-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/waltz-am": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/row-boat": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/chords-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/twinkle-bass": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      }
+    },
+    "antigravity:gemini-4-neon-high": {
+      "basic/bouncy-opening": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/three-hops-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/logo-sting": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/tiktok-hook": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/cooking-outro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/punchline": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/news-switch-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/tech-intro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/progression": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "basic/ticking": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/glock-sting": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/xylophone-fail": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/vibes-corporate": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/musicbox-lullaby": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/piano-vlog": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/epiano-lofi": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/organ-fanfare": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/ukulele-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/brass-fanfare": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/clap-along": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "instruments/gaming-intro": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/clock-chime": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/walk-in": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/laser-three": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/tiktok-cut": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/reveal-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "effects/western": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/soft-bell": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/retro-zap-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "custom/layered-hit": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/name-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/tagline-en": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "lyrics/two-lines-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/scale-g": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/birthday-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/dotted-quarter": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/triplets-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/waltz-am": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/row-boat": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/chords-ja": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      },
+      "notation/twinkle-bass": {
+        "runs": 2,
+        "first": 2,
+        "repaired": 2
+      }
+    }
+  }
+}
